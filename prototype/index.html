@@ -64,6 +64,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:14px;margin-top:12px}
     <button id="pause" aria-pressed="false">Pause</button>
     <button id="restart">Restart match</button>
     <button id="debug" aria-pressed="true">Hitboxes</button>
+    <button id="mute" aria-pressed="true">Sound on</button>
     <label class="small" for="p2mode" style="margin:0">P2</label>
     <select id="p2mode"><option value="human">Human</option><option value="bot">Random bot</option><option value="idle">Dummy</option></select>
   </div>
@@ -87,6 +88,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:14px;margin-top:12px}
   <div class="card"><h2>How it plays</h2>
     <ul>
       <li><b>Cancel</b>: press down during an Action. Costs 1 meter section and leaves you in 8 frames of Cancel Lag, where you can be hit. With an empty meter you can't Cancel.</li>
+      <li><b>Reading tells</b>: an Attack winds up for 24 frames (orange glow, drawn-back blade, a floor bar filling, a rising tone), long enough to Parry on reaction. A Parry flashes white with a double ping, and missing one leaves you open long enough to be hit on reaction.</li>
       <li><b>Commitment</b>: an Action that runs to its end without a Cancel refills ½ a section.</li>
       <li><b>Parry</b> an Attack to stun the attacker: Attack them, or Dash into them to Push. Parrying an Attack from behind (a Cross-up) has a shorter window.</li>
       <li><b>Momentum Jump</b>: jump within a few frames of landing from an air Dash to keep its speed. Each chained air Dash is weaker.</li>
@@ -104,7 +106,9 @@ details summary{cursor:pointer;color:var(--mut);font-size:14px;margin-top:12px}
 <script>
 {
 const W=1280,H=560,GROUND=486,BW=56,BH=120;
-const DEF={atkStartup:8,atkActive:3,atkRecovery:14,parryStartup:3,parryFront:10,parryBack:5,parryRecovery:18,dashStartup:2,dashActive:10,dashRecovery:6,cancelLag:8,parryStun:30,hitstop:8,
+/* Reactability: an average human reacts to a visual cue in ~15-20 frames. Attack startup 24 lets a Parry pressed up to ~19 frames
+   after the wind-up begins still catch it. A whiffed Parry lasts 4+12+34=50 frames, so an Attack started up to ~25 frames after it still lands. */
+const DEF={atkStartup:24,atkActive:4,atkRecovery:14,parryStartup:4,parryFront:12,parryBack:6,parryRecovery:34,dashStartup:2,dashActive:10,dashRecovery:6,cancelLag:8,parryStun:30,hitstop:8,
 meterMax:6,cancelCost:1,regenSec:5,commitBurst:0.5,
 walkSpeed:4.5,jumpVel:17,gravity:0.9,dashSpeed:13,airDashSpeed:12,airDecay:0.985,momWindow:5,chainFalloff:0.8,
 health:3,atkReach:72,sepDist:420,pushSpeed:20,pushFrames:24,clashKnock:14,wallDelaySec:15,wallSpeed:0.5};
@@ -114,9 +118,10 @@ const SPEC=[
  ['Movement',[['walkSpeed','Walk speed',1,10,0.5],['jumpVel','Jump strength',8,30,0.5],['gravity','Gravity',0.3,2,0.05],['dashSpeed','Ground Dash speed',4,30,0.5],['airDashSpeed','Air Dash speed',4,30,0.5],['airDecay','Air speed decay',0.95,1,0.001],['momWindow','Momentum Jump window',0,20,1],['chainFalloff','Chain falloff',0.3,1,0.05]]],
  ['Space and flow',[['health','Health',1,8,1],['atkReach','Attack reach',20,200,2],['sepDist','Separation distance',150,800,10],['pushSpeed','Push speed',4,40,1],['pushFrames','Push duration',4,60,1],['clashKnock','Clash knockback',0,40,1],['wallDelaySec','Walls start after (s)',3,60,1],['wallSpeed','Wall speed',0.1,3,0.1]]]];
 let T={...DEF};
-try{const s=JSON.parse(localStorage.getItem('cf-tuning')||'null');if(s)T={...DEF,...s}}catch(e){}
-const save=()=>{try{localStorage.setItem('cf-tuning',JSON.stringify(T))}catch(e){};jsonEl.textContent=JSON.stringify(T,null,1)};
-const COL=['#ff6b57','#3fd0ff'];
+const SKEY='cf-tuning-v2';
+try{const s=JSON.parse(localStorage.getItem(SKEY)||'null');if(s)T={...DEF,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(T))}catch(e){};jsonEl.textContent=JSON.stringify(T,null,1)};
+const COL=['#ff6b57','#3fd0ff'],ATK_TELL='#ffb347',PAR_TELL='#d9f3ff';
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d'),jsonEl=$('json');
 let G,debug=true,paused=false,P2mode='human';
@@ -124,7 +129,14 @@ const ph=a=>a.f<a.s?'startup':a.f<a.s+a.a?'active':'recovery';
 const airborne=p=>p.y<GROUND-0.01||p.vy<0;
 
 function mk(id,x,f){return{id,x,y:GROUND,vx:0,vy:0,mom:0,facing:f,st:'idle',f:0,act:null,health:T.health,meter:T.meterMax,rounds:0,adUsed:false,chain:0,landT:99,adLand:false,wasAD:false,flash:0,fx:{},trail:[]}}
-function newMatch(){G={p:[mk(0,W/2-T.sepDist/2,1),mk(1,W/2+T.sepDist/2,-1)],round:1,wallL:24,wallR:W-24,bout:0,mode:'ready',timer:80,hitstop:0,pending:null,msg:'Round 1',frame:0,shake:0,parts:[],pops:[]}}
+function newMatch(){G={p:[mk(0,W/2-T.sepDist/2,1),mk(1,W/2+T.sepDist/2,-1)],round:1,wallL:24,wallR:W-24,bout:0,mode:'ready',timer:80,hitstop:0,pending:null,msg:'Round 1',frame:0,shake:0,parts:[],pops:[],ev:[]}}
+/* ---------- sound cues (cosmetic; the sim only pushes events to G.ev) ---------- */
+let AC=null,muted=false;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function tone(id,f0,f1,dur,type,vol){const a=AC;if(!a||muted||a.state!=='running')return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);o.connect(g);let n=g;if(a.createStereoPanner){const pn=a.createStereoPanner();pn.pan.value=id===0?-0.6:0.6;g.connect(pn);n=pn}n.connect(a.destination);o.start(t);o.stop(t+dur+0.02)}
+const SFX={atk:id=>tone(id,160,640,T.atkStartup/60,'sawtooth',0.07),par:id=>{tone(id,1320,1320,0.07,'sine',0.14);setTimeout(()=>tone(id,1760,1760,0.07,'sine',0.12),70)},dash:id=>tone(id,320,110,0.08,'triangle',0.06),cancel:id=>tone(id,520,160,0.1,'square',0.04),hit:id=>tone(id,150,45,0.28,'square',0.14),parried:id=>tone(id,2000,900,0.2,'triangle',0.12),clash:id=>tone(id,950,700,0.2,'sawtooth',0.08)};
+function setMute(v){muted=v;const b=document.getElementById('mute');b.setAttribute('aria-pressed',!v);b.textContent=v?'Sound off':'Sound on'}
+addEventListener('keydown',ac);addEventListener('pointerdown',ac);
 function place(){const [a,b]=G.p;G.wallL=24;G.wallR=W-24;a.x=W/2-T.sepDist/2;b.x=W/2+T.sepDist/2;for(const p of G.p)reset(p)}
 function reset(p){Object.assign(p,{y:GROUND,vx:0,vy:0,mom:0,st:'idle',f:0,act:null,adUsed:false,chain:0,adLand:false,wasAD:false,landT:99});const o=G.p[1-p.id];p.facing=o.x>=p.x?1:-1}
 function pop(x,y,text,col){G.pops.push({x,y,text,col,t:50})}
@@ -163,12 +175,13 @@ function input(i){let h;
 /* ---------- fighters ---------- */
 function start(p,kind,dir,I){['atk','par','dash','d'].forEach(k=>I.consume(k));const air=airborne(p);
  const s={atk:[T.atkStartup,T.atkActive,T.atkRecovery],par:[T.parryStartup,T.parryFront,T.parryRecovery],dash:[T.dashStartup,T.dashActive,T.dashRecovery]}[kind];
+ G.ev.push({k:kind,id:p.id});
  p.act={kind,f:0,s:s[0],a:s[1],r:s[2],total:s[0]+s[1]+s[2],dir:kind==='dash'?(dir||p.facing):p.facing,air,hit:false,face:p.facing};p.st='act';
  if(kind==='dash'&&air)p.adUsed=true}
 function neutral(p){p.st='idle';p.f=0;p.act=null}
 function cancel(p){const A=p.act;p.meter-=T.cancelCost;
  if(A.kind==='dash'){p.vx=0;p.mom=0;p.adLand=false;p.wasAD=false;if(p.vy<0)p.vy=0}
- p.st='lag';p.f=0;p.act=null;p.fx.cancel=14;pop(p.x,p.y-150,'Cancel','#d9c8e6')}
+ p.st='lag';p.f=0;p.act=null;p.fx.cancel=14;G.ev.push({k:'cancel',id:p.id});pop(p.x,p.y-150,'Cancel','#d9c8e6')}
 function jump(p,dir){if(p.adLand&&p.landT<=T.momWindow){p.vx=p.mom;p.chain++;pop(p.x,p.y-150,'Momentum','#ffd166')}else{p.vx=dir*T.walkSpeed+p.mom*0.5;p.chain=0}
  p.adLand=false;p.vy=-T.jumpVel;p.mom=0}
 function stepF(p,o,I){
@@ -216,10 +229,10 @@ function check(p,o){if(p.st!=='act'||p.act.kind!=='atk'||ph(p.act)!=='active'||p
 function interact(){const [a,b]=G.p;
  for(const [p,o] of [[a,b],[b,a]])if(p.st==='act'&&p.act.kind==='dash'&&ph(p.act)==='active'&&o.st==='stun'&&Math.abs(o.x-p.x)<BW+14&&Math.sign(o.x-p.x)===p.act.dir&&Math.abs(o.y-p.y)<BH){o.st='pushed';o.f=0;o.mom=p.act.dir*T.pushSpeed;o.vx=o.mom;burst((o.x+p.x)/2,o.y-60,'#ffffff',10);pop(o.x,o.y-150,'Push','#ffffff')}
  const ra=check(a,b),rb=check(b,a);
- if(ra==='hit'&&rb==='hit'){a.act.hit=b.act.hit=true;G.hitstop=T.hitstop;G.pending={type:'clash'};G.shake=6;burst((a.x+b.x)/2,a.y-90,'#ffd166',22);pop((a.x+b.x)/2,a.y-170,'Clash','#ffd166');return}
+ if(ra==='hit'&&rb==='hit'){a.act.hit=b.act.hit=true;G.hitstop=T.hitstop;G.pending={type:'clash'};G.shake=6;G.ev.push({k:'clash',id:0},{k:'clash',id:1});burst((a.x+b.x)/2,a.y-90,'#ffd166',22);pop((a.x+b.x)/2,a.y-170,'Clash','#ffd166');return}
  for(const [r,p,o] of [[ra,a,b],[rb,b,a]]){if(!r)continue;
-  if(r==='parried'){p.st='stun';p.f=0;p.act=null;p.mom=0;o.meter=Math.min(T.meterMax,o.meter+T.commitBurst);o.fx.parry=20;neutral(o);G.hitstop=6;burst((p.x+o.x)/2,o.y-80,COL[o.id],16);pop(o.x,o.y-150,'Parry','#ffffff')}
-  else{p.act.hit=true;G.hitstop=T.hitstop;G.pending={type:'hit',v:o};G.shake=12;o.fx.hurt=24;burst(o.x,o.y-70,COL[p.id],26);return}}}
+  if(r==='parried'){p.st='stun';p.f=0;p.act=null;p.mom=0;o.meter=Math.min(T.meterMax,o.meter+T.commitBurst);o.fx.parry=20;neutral(o);G.hitstop=6;G.ev.push({k:'parried',id:o.id});burst((p.x+o.x)/2,o.y-80,COL[o.id],16);pop(o.x,o.y-150,'Parry','#ffffff')}
+  else{p.act.hit=true;G.hitstop=T.hitstop;G.pending={type:'hit',v:o};G.shake=12;G.ev.push({k:'hit',id:o.id});o.fx.hurt=24;burst(o.x,o.y-70,COL[p.id],26);return}}}
 function separate(){const [a,b]=G.p,L=a.x<=b.x?a:b,R=L===a?b:a,c=(a.x+b.x)/2,lo=G.wallL+BW/2,hi=G.wallR-BW/2;
  let lx=c-T.sepDist/2,rx=c+T.sepDist/2;if(lx<lo){lx=lo;rx=lo+T.sepDist}if(rx>hi){rx=hi;lx=Math.max(lo,hi-T.sepDist)}
  L.x=lx;R.x=rx;reset(a);reset(b)}
@@ -260,21 +273,26 @@ function fighter(p){const c=COL[p.id],f=p.facing,A=p.act,air=airborne(p);
  for(const t of p.trail){ctx.globalAlpha=t.a*0.35;ctx.fillStyle=c;rr(t.x-18,t.y-100,36,56,10);ctx.fill();ctx.beginPath();ctx.arc(t.x,t.y-114,15,0,7);ctx.fill()}ctx.globalAlpha=1;
  ctx.save();ctx.translate(p.x,p.y);
  const sh=Math.max(0.3,1-(GROUND-p.y)/320);ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(0,GROUND-p.y,34*sh,7*sh,0,0,7);ctx.fill();
- let lean=0;if(A&&A.kind==='dash'&&ph(A)!=='recovery')lean=A.dir*0.28;if(p.st==='pushed')lean=-Math.sign(p.mom||1)*-0.35;if(p.st==='stun')lean=Math.sin(G.frame*0.5)*0.12;
+ const tell=A&&A.kind!=='dash'&&ph(A)!=='recovery'?A.kind:null,tc=tell==='atk'?ATK_TELL:PAR_TELL,tt=A&&ph(A)==='startup'?(A.f+1)/A.s:1;
+ if(tell){if(A.f<10){ctx.globalAlpha=1-A.f/10;ctx.strokeStyle=tc;ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,-62,46+A.f*7,0,7);ctx.stroke();ctx.globalAlpha=1}
+  if(tell==='atk'&&!air){const w=(T.atkReach+BW/2)*tt;ctx.globalAlpha=0.35+0.55*tt;ctx.fillStyle=ATK_TELL;ctx.fillRect(f>0?BW/2-10:-(BW/2-10)-w,GROUND-p.y-3,w,7);ctx.globalAlpha=1}}
+ let lean=0;if(A&&A.kind==='dash'&&ph(A)!=='recovery')lean=A.dir*0.28;if(tell==='atk')lean=f*0.1*tt;if(tell==='par')lean=-f*0.12;if(p.st==='pushed')lean=-Math.sign(p.mom||1)*-0.35;if(p.st==='stun')lean=Math.sin(G.frame*0.5)*0.12;
  ctx.translate(0,-50);ctx.rotate(lean);ctx.translate(0,50);
  const lag=p.st==='lag',body=lag?'#8e7f99':(p.fx.hurt&&p.fx.hurt%6<3)?'#ffffff':c;
  if(lag)ctx.globalAlpha=0.55+0.3*Math.sin(G.frame*1.3);
+ if(tell){ctx.shadowColor=tc;ctx.shadowBlur=tell==='atk'?8+22*tt:22}
  ctx.strokeStyle='#14091c';ctx.lineWidth=3;ctx.fillStyle=body;
  const walk=!air&&p.st==='idle'&&Math.abs(p.vx)>0.5?Math.sin(G.frame*0.35)*9:0,leg=air?30:44;
  rr(-15+walk*f*0.6,-leg,11,leg,5);ctx.fill();ctx.stroke();rr(4-walk*f*0.6,-leg,11,leg,5);ctx.fill();ctx.stroke();
  rr(-18,-100,36,58,10);ctx.fill();ctx.stroke();
  ctx.fillStyle=lag?'#cfc3d8':'#f4ecf8';ctx.beginPath();ctx.arc(f*2,-116,15,0,7);ctx.fill();ctx.stroke();
  ctx.fillStyle=body;ctx.fillRect(-14,-121,28,6);const wave=Math.sin(G.frame*0.3)*5;ctx.beginPath();ctx.moveTo(-f*12,-120);ctx.lineTo(-f*34,-126+wave);ctx.lineTo(-f*30,-114+wave);ctx.closePath();ctx.fill();
- ctx.fillStyle='#14091c';ctx.fillRect(f*6-2,-119,4,4);
- if(A&&A.kind==='atk'){const P=ph(A);let ang,len=T.atkReach+14;if(air)ang=P==='startup'?-1.6:P==='active'?0.75:1.2;else ang=P==='startup'?-2.3:P==='active'?0:0.9;if(P==='startup')len*=0.6;
-  ctx.save();ctx.translate(f*10,-84);ctx.scale(f,1);ctx.rotate(ang);ctx.strokeStyle=P==='active'?'#ffffff':'#e8dff0';ctx.lineWidth=P==='active'?7:5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(len,0);ctx.stroke();ctx.strokeStyle=c;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(len*0.3,0);ctx.stroke();ctx.restore()}
+ ctx.fillStyle='#14091c';ctx.fillRect(f*6-2,-119,4,4);ctx.shadowBlur=0;
+ if(A&&A.kind==='atk'){const P=ph(A);let ang,len=T.atkReach+14;if(air)ang=P==='startup'?-1.0-0.9*tt:P==='active'?0.75:1.2;else ang=P==='startup'?-1.4-1.2*tt:P==='active'?0:0.9;if(P==='startup')len*=0.7;
+  ctx.save();ctx.translate(f*10,-84);ctx.scale(f,1);ctx.rotate(ang);ctx.strokeStyle=P==='active'?'#ffffff':P==='startup'?ATK_TELL:'#e8dff0';ctx.lineWidth=P==='active'?7:6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(len,0);ctx.stroke();ctx.strokeStyle=c;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(len*0.3,0);ctx.stroke();
+  if(P==='startup'){ctx.fillStyle='#ffffff';ctx.globalAlpha=0.5+0.5*tt;ctx.beginPath();ctx.arc(len,0,3+7*tt,0,7);ctx.fill();ctx.globalAlpha=1}ctx.restore()}
  if(A&&A.kind==='par'){const P=ph(A),rel=A.f-A.s;ctx.lineCap='round';
-  ctx.strokeStyle=P==='active'?'#ffffff':c;ctx.lineWidth=P==='active'?7:3;ctx.globalAlpha=P==='recovery'?0.3:1;ctx.beginPath();ctx.arc(0,-62,66,f>0?-1.1:Math.PI-1.1,f>0?1.1:Math.PI+1.1);ctx.stroke();
+  ctx.strokeStyle=P==='active'?'#ffffff':PAR_TELL;ctx.lineWidth=P==='active'?8:5;ctx.globalAlpha=P==='recovery'?0.3:1;ctx.beginPath();ctx.arc(0,-62,66,f>0?-1.1:Math.PI-1.1,f>0?1.1:Math.PI+1.1);ctx.stroke();
   if(P==='active'&&rel<T.parryBack){ctx.globalAlpha=0.5;ctx.lineWidth=3;ctx.setLineDash([8,8]);ctx.beginPath();ctx.arc(0,-62,66,f>0?Math.PI-0.9:-0.9,f>0?Math.PI+0.9:0.9);ctx.stroke();ctx.setLineDash([])}ctx.globalAlpha=1}
  if(p.st==='stun'){ctx.fillStyle='#ffd166';for(let i=0;i<3;i++){const a=G.frame*0.15+i*2.09;ctx.beginPath();ctx.arc(Math.cos(a)*22,-146+Math.sin(a)*6,4,0,7);ctx.fill()}}
  if(p.fx.commit){ctx.globalAlpha=p.fx.commit/16;ctx.strokeStyle='#ffd166';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-60,70+(16-p.fx.commit)*2,0,7);ctx.stroke()}
@@ -311,12 +329,14 @@ const ro=new ResizeObserver(fit);ro.observe(cv);
 let last=performance.now(),acc=0;const DT=1000/60;
 function loop(now){acc+=Math.min(100,now-last);last=now;
  while(acc>=DT){if(!paused){step();fx()}acc-=DT}
+ for(const e of G.ev)SFX[e.k]&&SFX[e.k](e.id);G.ev.length=0;
  if(cv.width)draw();$('hint').classList.toggle('on',inField(document.activeElement));requestAnimationFrame(loop)}
 function setPause(v){paused=v;$('pause').setAttribute('aria-pressed',v);$('pause').textContent=v?'Resume':'Pause'}
 function setDebug(v){debug=v;$('debug').setAttribute('aria-pressed',v)}
 $('pause').onclick=()=>setPause(!paused);
 $('restart').onclick=()=>{newMatch();setPause(false);cv.focus()};
 $('debug').onclick=()=>setDebug(!debug);
+$('mute').onclick=()=>setMute(!muted);
 $('p2mode').onchange=e=>{P2mode=e.target.value;cv.focus()};
 cv.addEventListener('pointerdown',()=>cv.focus());
 const fmt=(v,st)=>st<1?(+v).toFixed(String(st).split('.')[1].length):String(v);
