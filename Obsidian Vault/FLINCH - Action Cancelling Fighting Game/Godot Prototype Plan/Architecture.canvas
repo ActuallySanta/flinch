@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {"id":"g_input","type":"group","x":-780,"y":-240,"width":500,"height":700,"label":"Input layer (nodes, reads devices)","color":"5"},
+    {"id":"g_sim","type":"group","x":-220,"y":-240,"width":1040,"height":900,"label":"Simulation layer: pure GDScript, 60 Hz, no nodes, no delta, no randomness","color":"6"},
+    {"id":"g_view","type":"group","x":880,"y":-240,"width":500,"height":1260,"label":"Presentation layer (read only)","color":"4"},
+
+    {"id":"n_device","type":"text","x":-740,"y":-180,"width":420,"height":180,"text":"**input/device_input.gd**\nKeyboard actions from the InputMap, OR-ed with the player's gamepad.\nHandles pads plugged in mid-Match.\n\n[[12 Device Input and Bot|Task 12]]"},
+    {"id":"n_bot","type":"text","x":-740,"y":40,"width":420,"height":180,"text":"**input/bot.gd**\nRandom bot and Dummy for P2.\nOwn RandomNumberGenerator, so the sim stays deterministic.\n\n[[12 Device Input and Bot|Task 12]]"},
+    {"id":"n_frame","type":"text","x":-740,"y":260,"width":420,"height":160,"text":"**InputFrame** (one per Fighter per tick)\n`left right jump cancel attack parry dash`\n\n[[03 Input Buffer|Task 3]]","color":"5"},
+
+    {"id":"n_tuning","type":"text","x":-180,"y":-180,"width":300,"height":160,"text":"**sim/tuning.gd**\n`default_tuning.tres`\nEvery tunable number. Read by every sim class.\n\n[[02 Tuning Resource|Task 2]]","color":"3"},
+    {"id":"n_sim","type":"text","x":160,"y":-180,"width":300,"height":160,"text":"**sim/match_sim.gd**\n`step(inputs)`\nRuns everything in a fixed order. Collects events.\n\n[[11 Match Simulation Step|Task 11]]","color":"6"},
+    {"id":"n_flow","type":"text","x":500,"y":-180,"width":280,"height":160,"text":"**sim/match_flow.gd**\nModes, hitstop, Bouts, Rounds, Match.\n\n[[10 Match Flow|Task 10]]"},
+
+    {"id":"n_buffer","type":"text","x":-180,"y":40,"width":300,"height":160,"text":"**sim/input_buffer.gd**\n4-frame press buffer, `pressed` / `consume`.\nOne per Fighter.\n\n[[03 Input Buffer|Task 3]]"},
+    {"id":"n_fighter","type":"text","x":160,"y":40,"width":300,"height":160,"text":"**sim/fighter.gd**\nIDLE · ACT · CANCEL_LAG · PARRY_STUN · PUSHED\nCancel and Commitment live here.\n\n[[06 Fighter State Machine|Task 6]]","color":"6"},
+    {"id":"n_arena","type":"text","x":500,"y":40,"width":280,"height":160,"text":"**sim/arena.gd**\nWalls, clamp, body collision, Encroaching Walls, Separation.\n\n[[08 Arena|Task 8]]"},
+
+    {"id":"n_action","type":"text","x":-180,"y":260,"width":300,"height":160,"text":"**sim/action.gd**\nOne running Attack / Parry / Dash.\nStartup → Active → Recovery.\n\n[[04 Action Timeline|Task 4]]"},
+    {"id":"n_motion","type":"text","x":160,"y":260,"width":300,"height":160,"text":"**sim/fighter_motion.gd**\nWalk, jump, gravity, Dash, air Dash, Momentum Jump, landing.\n\n[[07 Fighter Motion|Task 7]]"},
+    {"id":"n_contact","type":"text","x":500,"y":260,"width":280,"height":160,"text":"**sim/contact.gd**\nHurtbox, Attack box, Hit, Parry, Cross-up, Clash, Push.\n\n[[09 Contact|Task 9]]"},
+
+    {"id":"n_meter","type":"text","x":-180,"y":460,"width":300,"height":160,"text":"**sim/cancel_meter.gd**\nSpend on Cancel, regen, Commitment burst, Round refill.\n\n[[05 Cancel Meter|Task 5]]"},
+    {"id":"n_events","type":"text","x":160,"y":460,"width":620,"height":160,"text":"**Events** (appended during `step`, cleared by `main.gd` after hand-over)\n`attack_started` `parry_started` `dash_started` `cancelled` `no_meter` `commitment` `momentum_jump` `hit` `parried` `clash` `push`\nThe only way the sim talks to sound and effects.","color":"2"},
+
+    {"id":"n_main","type":"text","x":920,"y":-180,"width":420,"height":160,"text":"**main.gd / main.tscn**\n`_physics_process`: read inputs → `sim.step` → pass events.\nPause, restart, hitbox toggle, P2 mode.\n\n[[13 Main Scene|Task 13]]","color":"4"},
+    {"id":"n_fview","type":"text","x":920,"y":20,"width":420,"height":160,"text":"**view/fighter_view.gd**\nBody, Attack and Parry tells, Cancel Lag grey, Stun dots, trail.\n\n[[14 Fighter View and Tells|Task 14]]"},
+    {"id":"n_aview","type":"text","x":920,"y":220,"width":420,"height":130,"text":"**view/arena_view.gd**\nBackground, ground, walls (pulse when moving).\n\n[[14 Fighter View and Tells|Task 14]]"},
+    {"id":"n_hud","type":"text","x":920,"y":390,"width":420,"height":130,"text":"**view/hud.gd**\nHealth diamonds, meter segments, Round pips, banners.\n\n[[15 HUD and Debug Overlay|Task 15]]"},
+    {"id":"n_debug","type":"text","x":920,"y":560,"width":420,"height":130,"text":"**view/debug_overlay.gd**\nHitboxes, state + frame labels.\n\n[[15 HUD and Debug Overlay|Task 15]]"},
+    {"id":"n_fx","type":"text","x":920,"y":730,"width":200,"height":250,"text":"**view/feedback.gd**\nParticles, text pops, screen shake.\n\n[[16 Feedback and Sound|Task 16]]"},
+    {"id":"n_sfx","type":"text","x":1140,"y":730,"width":200,"height":250,"text":"**audio/sfx.gd**\nOne sound per event, panned per player.\n\n[[16 Feedback and Sound|Task 16]]"}
+  ],
+  "edges": [
+    {"id":"e1","fromNode":"n_device","fromSide":"bottom","toNode":"n_frame","toSide":"top","label":"P1 / P2 human"},
+    {"id":"e2","fromNode":"n_bot","fromSide":"bottom","toNode":"n_frame","toSide":"top","label":"P2 bot / dummy"},
+    {"id":"e3","fromNode":"n_frame","fromSide":"right","toNode":"n_sim","toSide":"left","label":"step(inputs)"},
+    {"id":"e4","fromNode":"n_sim","fromSide":"bottom","toNode":"n_fighter","toSide":"top","label":"update_state ×2"},
+    {"id":"e5","fromNode":"n_sim","fromSide":"right","toNode":"n_flow","toSide":"left","label":"hitstop / timers"},
+    {"id":"e6","fromNode":"n_sim","fromSide":"right","toNode":"n_arena","toSide":"left","label":"clamp, collide, walls"},
+    {"id":"e7","fromNode":"n_sim","fromSide":"right","toNode":"n_contact","toSide":"top","label":"resolve"},
+    {"id":"e8","fromNode":"n_fighter","fromSide":"left","toNode":"n_buffer","toSide":"right","label":"reads"},
+    {"id":"e9","fromNode":"n_fighter","fromSide":"left","toNode":"n_action","toSide":"right","label":"owns"},
+    {"id":"e10","fromNode":"n_fighter","fromSide":"bottom","toNode":"n_motion","toSide":"top","label":"integrate"},
+    {"id":"e11","fromNode":"n_fighter","fromSide":"left","toNode":"n_meter","toSide":"top","label":"owns"},
+    {"id":"e12","fromNode":"n_flow","fromSide":"bottom","toNode":"n_arena","toSide":"top","label":"separate / place_for_round"},
+    {"id":"e13","fromNode":"n_contact","fromSide":"bottom","toNode":"n_events","toSide":"top","label":"hit / parried / clash / push"},
+    {"id":"e14","fromNode":"n_tuning","fromSide":"right","toNode":"n_sim","toSide":"left","label":"read by all"},
+    {"id":"e15","fromNode":"n_sim","fromSide":"right","toNode":"n_main","toSide":"left","label":"state (read only)","color":"4"},
+    {"id":"e16","fromNode":"n_events","fromSide":"right","toNode":"n_fx","toSide":"left","label":"events","color":"2"},
+    {"id":"e17","fromNode":"n_events","fromSide":"right","toNode":"n_sfx","toSide":"left","label":"events","color":"2"},
+    {"id":"e18","fromNode":"n_main","fromSide":"bottom","toNode":"n_fview","toSide":"top"},
+    {"id":"e19","fromNode":"n_main","fromSide":"left","toNode":"n_device","toSide":"top","label":"read(player)","color":"5"}
+  ]
+}

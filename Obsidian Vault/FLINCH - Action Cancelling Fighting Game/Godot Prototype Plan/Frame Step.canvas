@@ -1,0 +1,43 @@
+{
+  "nodes": [
+    {"id":"title","type":"text","x":-20,"y":-220,"width":920,"height":120,"text":"# One `MatchSim.step()` · 1/60 s\nCalled once per `_physics_process` tick. The left column is the order; the right column says why it's in that spot. Full rules: [[11 Match Simulation Step|Task 11]]."},
+
+    {"id":"s1","type":"text","x":0,"y":0,"width":380,"height":110,"text":"**1 · frame += 1**\nFeed both InputBuffers (press edges → 4-frame buffer)","color":"5"},
+    {"id":"s2","type":"text","x":0,"y":170,"width":380,"height":110,"text":"**2 · MATCH_END?**\nAttack pressed by either player → `new_match()`. Return.","color":"3"},
+    {"id":"s3","type":"text","x":0,"y":340,"width":380,"height":110,"text":"**3 · hitstop > 0?**\nCount down. At 0, resolve pending Hit / Clash. Return.","color":"3"},
+    {"id":"s4","type":"text","x":0,"y":510,"width":380,"height":110,"text":"**4 · not PLAY?**\nREADY / SEPARATION / ROUND_END timer counts down. Return.","color":"3"},
+    {"id":"s5","type":"text","x":0,"y":680,"width":380,"height":110,"text":"**5 · bout_frames += 1**\nEncroaching Walls tick","color":"6"},
+    {"id":"s6","type":"text","x":0,"y":850,"width":380,"height":110,"text":"**6 · Meter regen**\nBoth Fighters +1/300 section","color":"6"},
+    {"id":"s7","type":"text","x":0,"y":1020,"width":380,"height":130,"text":"**7 · P1.update_state, then P2.update_state**\nTimed states → Cancel → advance Action → IDLE choices → motion","color":"6"},
+    {"id":"s8","type":"text","x":0,"y":1210,"width":380,"height":110,"text":"**8 · Arena**\nclamp → push_apart → clamp → Cornered fix","color":"6"},
+    {"id":"s9","type":"text","x":0,"y":1380,"width":380,"height":110,"text":"**9 · Contact.resolve**\nPush, then judge both Attacks → Clash / Parried / Hit → hitstop","color":"1"},
+    {"id":"end","type":"text","x":0,"y":1550,"width":380,"height":80,"text":"**return** · `main.gd` hands `events` to views and SFX, then clears them"},
+
+    {"id":"w1","type":"text","x":520,"y":0,"width":380,"height":110,"text":"Buffers tick even during hitstop and pauses between Bouts, so a press made in the last 3 frames of hitstop still comes out."},
+    {"id":"w3","type":"text","x":520,"y":340,"width":380,"height":110,"text":"Hitstop freezes everything else: no movement, no meter regen, no walls. Health only drops when hitstop ends."},
+    {"id":"w5","type":"text","x":520,"y":680,"width":380,"height":110,"text":"Only counts in PLAY. A Hit resets it to 0, which also stops the walls until the next 15 s pass."},
+    {"id":"w7","type":"text","x":520,"y":1020,"width":380,"height":130,"text":"P1 moves before P2. That's harmless only because nobody is judged until step 9, after both have moved."},
+    {"id":"w8","type":"text","x":520,"y":1210,"width":380,"height":110,"text":"Clamp twice: push_apart can shove a Fighter into a wall. The Cornered fix keeps the wall Fighter in place."},
+    {"id":"w9","type":"text","x":520,"y":1380,"width":380,"height":110,"text":"Judging both sides before applying anything is what makes same-frame Attacks a Clash instead of a P1 win.","color":"1"}
+  ],
+  "edges": [
+    {"id":"a1","fromNode":"s1","fromSide":"bottom","toNode":"s2","toSide":"top"},
+    {"id":"a2","fromNode":"s2","fromSide":"bottom","toNode":"s3","toSide":"top","label":"no"},
+    {"id":"a3","fromNode":"s3","fromSide":"bottom","toNode":"s4","toSide":"top","label":"no"},
+    {"id":"a4","fromNode":"s4","fromSide":"bottom","toNode":"s5","toSide":"top","label":"in PLAY"},
+    {"id":"a5","fromNode":"s5","fromSide":"bottom","toNode":"s6","toSide":"top"},
+    {"id":"a6","fromNode":"s6","fromSide":"bottom","toNode":"s7","toSide":"top"},
+    {"id":"a7","fromNode":"s7","fromSide":"bottom","toNode":"s8","toSide":"top"},
+    {"id":"a8","fromNode":"s8","fromSide":"bottom","toNode":"s9","toSide":"top"},
+    {"id":"a9","fromNode":"s9","fromSide":"bottom","toNode":"end","toSide":"top"},
+    {"id":"x2","fromNode":"s2","fromSide":"left","toNode":"end","toSide":"left","label":"yes → return","color":"3"},
+    {"id":"x3","fromNode":"s3","fromSide":"left","toNode":"end","toSide":"left","label":"yes → return","color":"3"},
+    {"id":"x4","fromNode":"s4","fromSide":"left","toNode":"end","toSide":"left","label":"yes → return","color":"3"},
+    {"id":"n1","fromNode":"s1","fromSide":"right","toNode":"w1","toSide":"left","toEnd":"none"},
+    {"id":"n3","fromNode":"s3","fromSide":"right","toNode":"w3","toSide":"left","toEnd":"none"},
+    {"id":"n5","fromNode":"s5","fromSide":"right","toNode":"w5","toSide":"left","toEnd":"none"},
+    {"id":"n7","fromNode":"s7","fromSide":"right","toNode":"w7","toSide":"left","toEnd":"none"},
+    {"id":"n8","fromNode":"s8","fromSide":"right","toNode":"w8","toSide":"left","toEnd":"none"},
+    {"id":"n9","fromNode":"s9","fromSide":"right","toNode":"w9","toSide":"left","toEnd":"none"}
+  ]
+}

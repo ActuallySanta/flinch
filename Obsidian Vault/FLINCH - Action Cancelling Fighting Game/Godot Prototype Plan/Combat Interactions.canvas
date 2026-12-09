@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {"id":"title","type":"text","x":-560,"y":-560,"width":1100,"height":140,"text":"# Combat interactions\nWhat happens when the three Actions and Cancel meet. Default frame data. Rules: [[09 Contact|Contact]] · [[06 Fighter State Machine|Fighter states]] · [[05 Cancel Meter|Cancel Meter]]"},
+
+    {"id":"atk","type":"text","x":0,"y":0,"width":320,"height":200,"text":"## ⚔ Attack\n24f startup (tell) · 4f active · 14f recovery\nThe only way to score a Hit.","color":"1"},
+    {"id":"par","type":"text","x":820,"y":0,"width":320,"height":200,"text":"## 🛡 Parry\n4f startup · 12f front window (6f behind) · 34f recovery","color":"5"},
+    {"id":"dash","type":"text","x":0,"y":540,"width":320,"height":200,"text":"## 💨 Dash\n2f startup · 10f active · 6f recovery\nGround or once per jump in the air.","color":"4"},
+    {"id":"can","type":"text","x":820,"y":540,"width":320,"height":200,"text":"## ✂ Cancel\nAny Action, any frame.\n−1 meter · 8f Cancel Lag","color":"3"},
+
+    {"id":"clash","type":"text","x":0,"y":-340,"width":320,"height":150,"text":"**Clash**\nBoth Attacks connect on the same frame.\nHitstop 8 · no Health lost · both knocked back 14 · neutral","color":"2"},
+    {"id":"parried","type":"text","x":410,"y":20,"width":320,"height":160,"text":"**Parried**\nAttack meets an active Parry inside its window.\nHitstop 6 · parrier +0.5 meter, back to neutral"},
+    {"id":"stun","type":"text","x":410,"y":270,"width":320,"height":170,"text":"**Parry Stun · 30f**\nAttacker can't act. Parrier picks:\n• Attack → Hit (24f startup fits in 30f if close)\n• Dash into them → Push","color":"6"},
+    {"id":"push","type":"text","x":410,"y":560,"width":320,"height":160,"text":"**Push**\nActive Dash into a stunned Fighter.\nThey're shoved at speed 20 for 24f, for better position (e.g. toward a wall)."},
+    {"id":"hit","type":"text","x":-560,"y":270,"width":360,"height":200,"text":"## 💥 Hit\nHitstop 8 · −1 Health · Separation to 420 apart around the Hit · Bout timer and walls reset\n0 Health → Round over","color":"1"},
+
+    {"id":"whiff","type":"text","x":1300,"y":0,"width":380,"height":200,"text":"**Whiffed Parry**\nNo Attack arrives: 50f total, last 34f open.\nAn Attack started up to ~25f after the Parry still lands. Missing a Parry is punishable on reaction."},
+    {"id":"lag","type":"text","x":1300,"y":540,"width":380,"height":200,"text":"**Cancel Lag punish**\n8f where the Fighter can't act and can be hit. An opponent Attack already in startup can land during it."},
+    {"id":"commit","type":"text","x":410,"y":860,"width":320,"height":140,"text":"**Commitment**\nAction runs to its last frame without a Cancel → +0.5 meter.","color":"3"},
+    {"id":"dashcancel","type":"text","x":0,"y":860,"width":320,"height":150,"text":"**Dash Cancel**\nThe only thing that zeroes horizontal momentum. Cuts a Momentum Jump chain dead."},
+    {"id":"crossup","type":"text","x":820,"y":-340,"width":320,"height":150,"text":"**Cross-up**\nJump over, air Attack hits from behind. The Parry's back window is only its first 6 active frames."},
+    {"id":"nometer","type":"text","x":820,"y":860,"width":320,"height":140,"text":"**No meter**\nUnder 1 section: Cancel fails, Action keeps running. Fighters eventually have to commit.","color":"1"},
+
+    {"id":"loop","type":"text","x":1300,"y":-420,"width":380,"height":340,"text":"### The core mind game\n1. You start an Attack. The tell shows.\n2. They Parry on reaction.\n3. You **Cancel** before your active frames (−1 meter, 8f lag).\n4. Their Parry whiffs → 34f recovery.\n5. You Attack the recovery → **Hit**.\n\nCounter: they read the bait and **don't** Parry, then Attack your Cancel Lag instead. Or they Cancel their Parry too.","color":"3"}
+  ],
+  "edges": [
+    {"id":"c1","fromNode":"atk","fromSide":"top","toNode":"clash","toSide":"bottom","label":"vs Attack, same frame"},
+    {"id":"c2","fromNode":"atk","fromSide":"right","toNode":"parried","toSide":"left","label":"into active Parry"},
+    {"id":"c3","fromNode":"par","fromSide":"left","toNode":"parried","toSide":"right","label":"catches Attack"},
+    {"id":"c4","fromNode":"parried","fromSide":"bottom","toNode":"stun","toSide":"top","label":"attacker"},
+    {"id":"c5","fromNode":"stun","fromSide":"left","toNode":"hit","toSide":"right","label":"parrier Attacks"},
+    {"id":"c6","fromNode":"stun","fromSide":"bottom","toNode":"push","toSide":"top","label":"parrier Dashes in"},
+    {"id":"c7","fromNode":"dash","fromSide":"right","toNode":"push","toSide":"left"},
+    {"id":"c8","fromNode":"atk","fromSide":"left","toNode":"hit","toSide":"top","label":"connects, no Parry"},
+    {"id":"c9","fromNode":"par","fromSide":"right","toNode":"whiff","toSide":"left","label":"nothing to catch"},
+    {"id":"c10","fromNode":"whiff","fromSide":"bottom","toNode":"lag","toSide":"top","toEnd":"none","label":"both are punish windows"},
+    {"id":"c11","fromNode":"can","fromSide":"right","toNode":"lag","toSide":"left","label":"always"},
+    {"id":"c12","fromNode":"can","fromSide":"bottom","toNode":"nometer","toSide":"top","label":"meter < 1"},
+    {"id":"c13","fromNode":"dash","fromSide":"bottom","toNode":"dashcancel","toSide":"top","label":"Cancelled"},
+    {"id":"c14","fromNode":"atk","fromSide":"bottom","toNode":"commit","toSide":"top","label":"not Cancelled"},
+    {"id":"c15","fromNode":"par","fromSide":"top","toNode":"crossup","toSide":"bottom","label":"from behind"},
+    {"id":"c16","fromNode":"lag","fromSide":"left","toNode":"hit","toSide":"bottom","label":"opponent Attacks","color":"1"},
+    {"id":"c17","fromNode":"can","fromSide":"top","toNode":"par","toSide":"bottom","label":"can cancel a Parry"},
+    {"id":"c18","fromNode":"can","fromSide":"left","toNode":"dash","toSide":"right","label":"can cancel a Dash","toEnd":"none"}
+  ]
+}
