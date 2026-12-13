@@ -1,12 +1,34 @@
 extends Node
+class_name PlayerInput
 
-@onready var player: Node3D = $".."
+@onready var player: PlayerController = $".."
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+var input_X : float
 
+signal dash_input
+signal attack_input
+signal jump_input
+signal parry_input
+signal crouch_input
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if(player.curr_player == PlayerController.Players.PLAYER_ONE):
+			if(Input.is_action_pressed("P1_LEFT")): input_X -=1;
+			if(Input.is_action_pressed("P1_RIGHT")): input_X +=1;
+			
+			if(Input.is_action_just_pressed("P1_DASH")): dash_input.emit()
+			if(Input.is_action_just_pressed("P1_CROUCH")): crouch_input.emit()
+			if(Input.is_action_just_pressed("P1_ATTACK")): attack_input.emit()
+			if(Input.is_action_just_pressed("P1_PARRY")): parry_input.emit()
+			if(Input.is_action_just_pressed("P1_JUMP")): jump_input.emit()
+			
+	else: 	if(player.curr_player == PlayerController.Players.PLAYER_TWO):
+			if(Input.is_action_pressed("P2_LEFT")): input_X -=1;
+			if(Input.is_action_pressed("P2_RIGHT")): input_X +=1;
+			
+			if(Input.is_action_just_pressed("P2_DASH")): dash_input.emit()
+			if(Input.is_action_just_pressed("P2_CROUCH")): crouch_input.emit()
+			if(Input.is_action_just_pressed("P2_ATTACK")): attack_input.emit()
+			if(Input.is_action_just_pressed("P2_PARRY")): parry_input.emit()
+			if(Input.is_action_just_pressed("P2_JUMP")): jump_input.emit()
 	pass

@@ -8,12 +8,10 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f60y1"]
 albedo_color = Color(0.4736, 0.70891994, 0.74, 1)
 
-[node name="Player" type="Node3D" unique_id=782148648]
+[node name="Player" type="CharacterBody3D" unique_id=1469937682]
 script = ExtResource("1_cvnsp")
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1601885219]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=795838542]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=795838542]
 shape = SubResource("CylinderShape3D_v0iea")
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=1257888230]

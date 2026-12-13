@@ -2,14 +2,29 @@
 
 [ext_resource type="PackedScene" uid="uid://cavlpvw6h6spm" path="res://Scenes/player.tscn" id="1_uof5o"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_uof5o"]
+size = Vector3(31, 1, 1)
+
 [node name="Playground" type="Node3D" unique_id=658436928]
 
 [node name="Stage" type="CSGBox3D" parent="." unique_id=697104769]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 size = Vector3(31, 1, 1)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Stage" unique_id=1294998697]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stage/StaticBody3D" unique_id=1726180847]
+shape = SubResource("BoxShape3D_uof5o")
+
 [node name="Player" parent="." unique_id=782148648 instance=ExtResource("1_uof5o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, 0)
 
 [node name="Player2" parent="." unique_id=1197733976 instance=ExtResource("1_uof5o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, 0)
+curr_player = 1
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2090949889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 14)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1934703706]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 13, 24, 13)
