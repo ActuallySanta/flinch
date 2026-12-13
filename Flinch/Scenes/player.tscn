@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cavlpvw6h6spm"]
+
+[ext_resource type="Script" uid="uid://c6irqtdawdwd8" path="res://Script/Player Controller/player_controller.gd" id="1_cvnsp"]
+[ext_resource type="Script" uid="uid://dyd0r47l4kes5" path="res://Script/Player Controller/player_input.gd" id="2_6t5aa"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_v0iea"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f60y1"]
+albedo_color = Color(0.4736, 0.70891994, 0.74, 1)
+
+[node name="Player" type="Node3D" unique_id=782148648]
+script = ExtResource("1_cvnsp")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1601885219]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=795838542]
+shape = SubResource("CylinderShape3D_v0iea")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=1257888230]
+material = SubResource("StandardMaterial3D_f60y1")
+
+[node name="Input" type="Node" parent="." unique_id=960810105]
+script = ExtResource("2_6t5aa")

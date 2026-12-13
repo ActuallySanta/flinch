@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ciunjcverhu40"]
+
+[ext_resource type="PackedScene" uid="uid://cavlpvw6h6spm" path="res://Scenes/player.tscn" id="1_uof5o"]
+
+[node name="Playground" type="Node3D" unique_id=658436928]
+
+[node name="Stage" type="CSGBox3D" parent="." unique_id=697104769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+size = Vector3(31, 1, 1)
+
+[node name="Player" parent="." unique_id=782148648 instance=ExtResource("1_uof5o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, 0)
+
+[node name="Player2" parent="." unique_id=1197733976 instance=ExtResource("1_uof5o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, 0)
