@@ -1,10 +1,24 @@
 [gd_scene format=3 uid="uid://djdo6s5jvlld2"]
 
 [ext_resource type="PackedScene" uid="uid://dr6y83rf08x4r" path="res://Visuals/Models/Samurai.fbx" id="1_model"]
-[ext_resource type="AnimationLibrary" uid="uid://de0h2avtay3c7" path="res://Visuals/Animations/Samurai/samurai_animations.res" id="2_anims"]
+[ext_resource type="AnimationLibrary" uid="uid://jkr6w53qjevg" path="res://Visuals/Animations/Samurai/samurai_animations.res" id="2_anims"]
+[ext_resource type="PackedScene" uid="uid://ck8hjnqww0duc" path="res://Visuals/Models/Samurai Katana.glb" id="3_1j6hm"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ki108"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gb8qw"]
+animation = &"slash"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ki108"]
 animation = &"crouching_3"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3pq1s"]
+animation = &"impact_5"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_1j6hm"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dbced"]
+animation = &"impact_3"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t08nw"]
 animation = &"idle"
@@ -38,31 +52,81 @@ input_3/reset = true
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kt6fw"]
 animation = &"walk_2"
 
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_h370x"]
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1j6hm"]
 animation = &"walk"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_t08nw"]
-graph_offset = Vector2(-500.67194, 63.58313)
-nodes/output/position = Vector2(768, 96)
+graph_offset = Vector2(-336.86133, 49.35674)
+nodes/output/position = Vector2(1664, 720)
 nodes/Idle/node = SubResource("AnimationNodeAnimation_t08nw")
-nodes/Idle/position = Vector2(-192, 64)
+nodes/Idle/position = Vector2(-384, 496)
 nodes/Walk/node = SubResource("AnimationNodeAnimation_1j6hm")
-nodes/Walk/position = Vector2(-192, 256)
+nodes/Walk/position = Vector2(-384, 992)
 nodes/Jump/node = SubResource("AnimationNodeAnimation_h370x")
-nodes/Jump/position = Vector2(144, 320)
+nodes/Jump/position = Vector2(144, 1104)
 nodes/Crouch/node = SubResource("AnimationNodeAnimation_ki108")
 nodes/Crouch/position = Vector2(-384, 256)
 nodes/Movement/node = SubResource("AnimationNodeTransition_t08nw")
-nodes/Movement/position = Vector2(32, 32)
+nodes/Movement/position = Vector2(-144, 464)
 "nodes/Jump One Shot/node" = SubResource("AnimationNodeOneShot_t08nw")
-"nodes/Jump One Shot/position" = Vector2(416, 224)
+"nodes/Jump One Shot/position" = Vector2(352, 1040)
 "nodes/Reverse Walking/node" = SubResource("AnimationNodeAnimation_kt6fw")
-"nodes/Reverse Walking/position" = Vector2(-192, 432)
-node_connections = [&"output", 0, &"Jump One Shot", &"Movement", 0, &"Idle", &"Movement", 1, &"Walk", &"Movement", 2, &"Reverse Walking", &"Movement", 3, &"Crouch", &"Jump One Shot", 0, &"Movement", &"Jump One Shot", 1, &"Jump"]
+"nodes/Reverse Walking/position" = Vector2(-384, 752)
+nodes/Hurt/node = SubResource("AnimationNodeAnimation_dbced")
+nodes/Hurt/position = Vector2(144, 848)
+nodes/Crouch_Hurt/node = SubResource("AnimationNodeAnimation_3pq1s")
+nodes/Crouch_Hurt/position = Vector2(144, 608)
+"nodes/Standing Hurt One Shot/node" = SubResource("AnimationNodeOneShot_h370x")
+"nodes/Standing Hurt One Shot/position" = Vector2(640, 1008)
+"nodes/Crouching Hurt One Shot/node" = SubResource("AnimationNodeOneShot_1j6hm")
+"nodes/Crouching Hurt One Shot/position" = Vector2(928, 960)
+nodes/Attack/node = SubResource("AnimationNodeAnimation_gb8qw")
+nodes/Attack/position = Vector2(144, 1344)
+"nodes/Attack One Shot/node" = SubResource("AnimationNodeOneShot_ki108")
+"nodes/Attack One Shot/position" = Vector2(1216, 928)
+node_connections = [&"output", 0, &"Attack One Shot", &"Movement", 0, &"Idle", &"Movement", 1, &"Walk", &"Movement", 2, &"Reverse Walking", &"Movement", 3, &"Crouch", &"Jump One Shot", 0, &"Movement", &"Jump One Shot", 1, &"Jump", &"Standing Hurt One Shot", 0, &"Jump One Shot", &"Standing Hurt One Shot", 1, &"Hurt", &"Crouching Hurt One Shot", 0, &"Standing Hurt One Shot", &"Crouching Hurt One Shot", 1, &"Crouch_Hurt", &"Attack One Shot", 0, &"Crouching Hurt One Shot", &"Attack One Shot", 1, &"Attack"]
 
 [node name="Samurai" type="Node3D" unique_id=1598686784]
 
 [node name="Model" parent="." unique_id=1564375884 instance=ExtResource("1_model")]
+
+[node name="metarig" parent="Model" index="0" unique_id=46758430]
+transform = Transform3D(100, -2.6263754e-07, -1.1480251e-14, 0, -4.3711384e-06, 99.99999, -2.6263757e-07, -99.99999, -4.3711384e-06, -9.1683475e-08, -0.00044761656, 0.010948434)
+
+[node name="Skeleton3D" parent="Model/metarig" index="0" unique_id=740081114]
+bones/1/rotation = Quaternion(0.1409402, 0.04365701, -0.011826591, 0.9889844)
+bones/2/rotation = Quaternion(-0.1070912, 0.012797518, -0.008849775, 0.99412745)
+bones/3/rotation = Quaternion(0.049897283, 0.014416827, -0.0071288752, 0.99862486)
+bones/4/rotation = Quaternion(-0.04724431, 0.0010263977, 0.0049813204, 0.9988705)
+bones/5/rotation = Quaternion(0.090100296, 0.0015074429, 0.004857432, 0.9959198)
+bones/6/rotation = Quaternion(0.04684616, 0.002405899, 0.0044809203, 0.99888915)
+bones/9/rotation = Quaternion(-0.33904046, -0.57750803, -0.39577553, 0.6284089)
+bones/10/rotation = Quaternion(-0.31114906, 0.34457797, -0.7494113, 0.47205406)
+bones/11/rotation = Quaternion(0.435825, 0.09328952, -0.054014858, 0.89355254)
+bones/12/rotation = Quaternion(0.065147094, -0.1918142, -0.065404266, 0.97708005)
+bones/15/rotation = Quaternion(-0.25089493, 0.65331614, 0.36985937, 0.6110923)
+bones/16/rotation = Quaternion(-0.28461725, -0.2864707, 0.79140484, 0.45891845)
+bones/17/rotation = Quaternion(0.5275384, 0.008599964, -0.07149623, 0.84647363)
+bones/18/rotation = Quaternion(0.12240347, 0.21567221, 0.017491532, 0.9686057)
+bones/21/rotation = Quaternion(-3.5527133e-15, 0.6602167, 0.7510752, -1.794522e-15)
+bones/24/rotation = Quaternion(-3.5527133e-15, 0.6602167, 0.7510752, -1.794522e-15)
+bones/33/rotation = Quaternion(0.9078494, 0.072940655, -0.047328148, 0.41018194)
+bones/34/rotation = Quaternion(0.35580826, -0.01833055, 0.012092263, 0.934301)
+bones/35/rotation = Quaternion(-0.5309238, -0.022277365, 0.042006638, 0.8460847)
+bones/36/rotation = Quaternion(-0.012144135, 0.9603147, -0.27865124, -0.0013564145)
+bones/42/rotation = Quaternion(0.9548422, -0.08729417, 0.12232294, 0.25630683)
+bones/43/rotation = Quaternion(0.3539, 0.058066815, 5.374162e-05, 0.9334791)
+bones/44/rotation = Quaternion(-0.66398966, 0.04546001, -0.081921704, 0.74184906)
+bones/45/rotation = Quaternion(0.011214481, 0.95676565, -0.2906428, 0.0007167463)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Model/metarig/Skeleton3D" index="1" unique_id=310036575]
+bone_name = "hand.L_end"
+bone_idx = 13
+
+[node name="Samurai Katana" parent="Model/metarig/Skeleton3D/BoneAttachment3D" unique_id=1832438754 instance=ExtResource("3_1j6hm")]
+transform = Transform3D(0.0025102203, -0.0006860249, 0.0014927028, 0.00019151652, -0.0025851082, -0.0015101447, 0.0016315981, 0.001358891, -0.0021192692, -0.00042318914, -0.0007051502, 0.0015118225)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=928552753]
 root_node = NodePath("../Model")
@@ -70,6 +134,7 @@ libraries/ = ExtResource("2_anims")
 autoplay = &"idle"
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=623748302]
+active = false
 root_node = NodePath("../Model")
 tree_root = SubResource("AnimationNodeBlendTree_t08nw")
 anim_player = NodePath("../AnimationPlayer")
@@ -81,3 +146,17 @@ parameters/Movement/observer = null
 "parameters/Jump One Shot/internal_active" = false
 "parameters/Jump One Shot/request" = 0
 "parameters/Jump One Shot/observer" = null
+"parameters/Standing Hurt One Shot/active" = false
+"parameters/Standing Hurt One Shot/internal_active" = false
+"parameters/Standing Hurt One Shot/request" = 0
+"parameters/Standing Hurt One Shot/observer" = null
+"parameters/Crouching Hurt One Shot/active" = false
+"parameters/Crouching Hurt One Shot/internal_active" = false
+"parameters/Crouching Hurt One Shot/request" = 0
+"parameters/Crouching Hurt One Shot/observer" = null
+"parameters/Attack One Shot/active" = false
+"parameters/Attack One Shot/internal_active" = false
+"parameters/Attack One Shot/request" = 0
+"parameters/Attack One Shot/observer" = null
+
+[editable path="Model"]

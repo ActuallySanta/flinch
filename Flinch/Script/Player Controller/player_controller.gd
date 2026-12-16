@@ -12,7 +12,7 @@ enum AnimStates
 	WALK,
 	REVERSE_WALK,
 	IN_AIR,
-	CROUCH_IDLE,
+	CROUCH,
 	ATTACK,
 	PARRY,
 	HURT,
@@ -42,7 +42,8 @@ var can_move : bool = true
 var is_dashing : bool = false
 
 var facing_direction : float = 0
-
+## Which way the body faces on X, set by the face-the-other-player logic: 1 = +X, -1 = -X.
+var facing_sign : float = 1.0
 
 var other_player : PlayerController
 
@@ -53,7 +54,8 @@ func _ready() -> void:
 	input.dash_input.connect(_on_dash_input)
 	input.jump_input.connect(_on_jump_input)
 	input.parry_input.connect(_on_parry_input)
-	input.CROUCH_IDLE_input.connect(_on_CROUCH_IDLE_input)
+	input.crouch_input.connect(_on_crouch_input)
+	input.crouch_end_input.connect(_on_crouch_end_input)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -67,9 +69,11 @@ func _physics_process(delta: float) -> void:
 	
 	#Make sure the players always face each other
 	if(other_player.position.x < position.x):
-		rotation.y = 180
+		rotation.y = PI
+		facing_sign = -1.0
 	else:
 		rotation.y = 0
+		facing_sign = 1.0
 	
 	velocity += get_gravity()*delta
 	
@@ -86,14 +90,14 @@ func _physics_process(delta: float) -> void:
 	if(!is_dashing):
 		velocity.x = clampf(velocity.x,-MAX_SPEED,MAX_SPEED)
 	else: #Decay the dash until it is under the max speed
+		var _dir : float = signf(velocity.x)
 		if(is_on_floor()):
-			velocity.x = lerpf(velocity.x,MAX_SPEED,ground_dash_decay)
+			velocity.x = lerpf(velocity.x, _dir*MAX_SPEED, ground_dash_decay)
 		else:
-			velocity.x = lerpf(velocity.x,MAX_SPEED,air_dash_decay)
-		
-		#To avoid constantly decaying, add a cut off point
+			velocity.x = lerpf(velocity.x, _dir*MAX_SPEED, air_dash_decay)
+
 		if(absf(velocity.x) <= MAX_SPEED+0.1):
-			velocity.x = MAX_SPEED
+			velocity.x = _dir*MAX_SPEED
 			is_dashing = false
 	
 	move_and_slide()
@@ -110,10 +114,16 @@ func _on_attack_input():
 func _on_parry_input():
 	pass
 
-func _on_CROUCH_IDLE_input():
-	curr_anim = AnimStates.CROUCH_IDLE
-	
+func _on_crouch_input():
+	curr_anim = AnimStates.CROUCH
+	velocity.x = 0
+	can_move = false
 	pass
+
+func _on_crouch_end_input():
+	curr_anim = AnimStates.IDLE
+	can_move = true
+
 
 func _on_jump_input():
 	if(is_on_floor()):
@@ -126,13 +136,15 @@ func set_anim_state():
 		curr_anim = AnimStates.IN_AIR
 		return
 	
-	if(curr_anim == AnimStates.CROUCH_IDLE):return
+	if(curr_anim == AnimStates.CROUCH):return
 	
-	if(velocity.x >0.1):
+	#Walking toward the way you face is WALK, away from it is REVERSE_WALK,
+	#so facing -X turns moving in +X into walking backwards
+	var _forward_speed : float = velocity.x * facing_sign
+	if(_forward_speed > 0.1):
 		curr_anim = AnimStates.WALK
-	else : if(velocity.x <-0.1):
+	elif(_forward_speed < -0.1):
 		curr_anim = AnimStates.REVERSE_WALK
-			
 	else:
 		curr_anim = AnimStates.IDLE
 
@@ -144,8 +156,8 @@ func determine_anim(delta :float):
 			animation_tree.set("parameters/Movement/transition_request","Walking")
 		AnimStates.REVERSE_WALK:
 			animation_tree.set("parameters/Movement/transition_request","Reverse Walking")
-		AnimStates.CROUCH_IDLE:
-			animation_tree.set("parameters/Movement/transition_request","CROUCH_IDLEing")
+		AnimStates.CROUCH:
+			animation_tree.set("parameters/Movement/transition_request","Crouching")
 
 	
 func find_other_player() -> PlayerController:

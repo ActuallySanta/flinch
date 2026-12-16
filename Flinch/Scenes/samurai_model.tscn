@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cchc0ubtsx2xo"]
+
+[ext_resource type="PackedScene" uid="uid://dr6y83rf08x4r" path="res://Visuals/Models/Samurai.fbx" id="1_m6cg2"]
+
+[node name="Samurai" unique_id=447901564 instance=ExtResource("1_m6cg2")]
+
+[node name="Skeleton3D" parent="metarig" parent_id_path=PackedInt32Array(46758430) index="0" unique_id=740081114]
+bones/9/rotation = Quaternion(-0.46849787, -0.44568297, -0.3212208, 0.69187695)
+bones/10/rotation = Quaternion(0.013467841, 0.63910896, -0.26224396, 0.72290146)
+bones/11/rotation = Quaternion(-1.3104059e-08, 0.13335575, -1.7695129e-08, 0.9910683)
+bones/12/rotation = Quaternion(5.174005e-08, -0.027516784, 5.5064454e-08, 0.9996214)
+bones/15/rotation = Quaternion(-0.4684979, 0.44568285, 0.32122093, 0.69187695)
+bones/16/rotation = Quaternion(0.013467944, -0.639109, 0.26224393, 0.7229014)
+bones/17/rotation = Quaternion(-2.3023953e-08, -0.13335577, 2.7008355e-08, 0.9910683)
+bones/18/rotation = Quaternion(5.257954e-08, 0.027516782, -5.5122662e-08, 0.9996214)
+bones/21/rotation = Quaternion(-1.0658141e-14, 0.6602168, 0.75107515, 2.1207435e-15)
+bones/24/rotation = Quaternion(-1.0658141e-14, 0.6602168, 0.75107515, 2.1207435e-15)
+bones/33/rotation = Quaternion(0.9897156, 4.8837947e-08, -5.0715103e-09, 0.1430493)
+bones/34/rotation = Quaternion(0.08778031, 1.6260433e-09, -3.314124e-10, 0.9961399)
+bones/35/rotation = Quaternion(-0.5385168, -1.9344877e-09, 4.530527e-09, 0.84261477)
+bones/36/rotation = Quaternion(-2.9309888e-13, 0.96124864, -0.2756829, 7.9608256e-14)
+bones/42/rotation = Quaternion(0.9897152, 3.9248704e-08, -4.4824158e-09, 0.14305182)
+bones/43/rotation = Quaternion(0.08778687, 8.921977e-10, 2.976142e-10, 0.99613935)
+bones/44/rotation = Quaternion(-0.5385203, 3.0019556e-09, -3.3899827e-09, 0.84261256)
+bones/45/rotation = Quaternion(-2.9132252e-13, 0.96124864, -0.27568293, 7.9422864e-14)

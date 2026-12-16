@@ -30,9 +30,11 @@ func _run() -> void:
 static func build() -> Error:
 	var model: Node = (load(MODEL_PATH) as PackedScene).instantiate()
 	var rest_hips: Vector3 = _hip_position(model, Transform3D.IDENTITY, true)
+	var reset := _make_reset(model.get_node(ARMATURE_NODE))
 	model.free()
 
 	var library := AnimationLibrary.new()
+	library.add_animation(&"RESET", reset)
 	var files := DirAccess.get_files_at(SOURCE_DIR)
 	files.sort()
 	for file in files:
@@ -48,6 +50,21 @@ static func build() -> Error:
 	var err := ResourceSaver.save(library, OUTPUT_PATH)
 	print("Samurai animations: saved %d clips to %s (%s)" % [library.get_animation_list().size(), OUTPUT_PATH, error_string(err)])
 	return err
+
+
+## RESET holds the armature node at its imported transform (it carries Blender's -90° X turn).
+## An AnimationTree blends every track toward RESET; without it, `metarig` falls back to
+## zero rotation and the samurai tips over. Bones need no tracks here: they fall back to their rest.
+static func _make_reset(armature: Node3D) -> Animation:
+	var anim := Animation.new()
+	anim.length = 0.001
+	var pos := anim.add_track(Animation.TYPE_POSITION_3D)
+	anim.track_set_path(pos, NodePath(ARMATURE_NODE))
+	anim.position_track_insert_key(pos, 0.0, armature.position)
+	var rot := anim.add_track(Animation.TYPE_ROTATION_3D)
+	anim.track_set_path(rot, NodePath(ARMATURE_NODE))
+	anim.rotation_track_insert_key(rot, 0.0, armature.quaternion)
+	return anim
 
 
 static func _is_looping(clip_name: String) -> bool:

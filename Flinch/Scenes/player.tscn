@@ -16,8 +16,7 @@ shape = SubResource("CylinderShape3D_v0iea")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1, 0)
 
 [node name="AnimationTree" parent="Visual" index="2" unique_id=623748302]
-parameters/Movement/current_state = ""
-parameters/Movement/current_index = -1
+active = true
 
 [node name="Input" type="Node" parent="." unique_id=960810105]
 script = ExtResource("2_6t5aa")
