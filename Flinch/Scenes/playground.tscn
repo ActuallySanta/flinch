@@ -3,13 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://cavlpvw6h6spm" path="res://Scenes/player.tscn" id="1_uof5o"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uof5o"]
-size = Vector3(31, 1, 1)
+size = Vector3(23, 1, 1)
 
 [node name="Playground" type="Node3D" unique_id=658436928]
 
 [node name="Stage" type="CSGBox3D" parent="." unique_id=697104769]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-size = Vector3(31, 1, 1)
+size = Vector3(23, 1, 1)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Stage" unique_id=1294998697]
 
