@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bv3rxq863mvi6"]
+
+[ext_resource type="Script" uid="uid://qylb2o3ronr6" path="res://Scripts/Attacks/hurtbox_component.gd" id="1_ddxfg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1b5es"]
+
+[node name="Hurtbox Component" type="Area3D" unique_id=1464920176]
+script = ExtResource("1_ddxfg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=639925798]
+shape = SubResource("BoxShape3D_1b5es")

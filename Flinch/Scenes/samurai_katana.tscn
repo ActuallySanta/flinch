@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d1ge5pplsobem"]
+
+[ext_resource type="PackedScene" uid="uid://ck8hjnqww0duc" path="res://Visuals/Models/Samurai Katana.glb" id="1_gyexl"]
+[ext_resource type="Script" uid="uid://cdcgfo5q3tnby" path="res://Scripts/Attacks/hitbox_component.gd" id="2_1fhrx"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gkmf0"]
+height = 5.0
+radius = 0.25
+
+[node name="Samurai Katana" unique_id=1832438754 instance=ExtResource("1_gyexl")]
+
+[node name="Hitbox" type="Area3D" parent="." index="1" unique_id=1765618217]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0.1418316, -0.2661245)
+script = ExtResource("2_1fhrx")
+metadata/_custom_type_script = "uid://cdcgfo5q3tnby"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" index="0" unique_id=37056962]
+transform = Transform3D(1.0000004, -5.9604645e-08, -2.2351742e-08, -6.5006316e-07, 0.99999976, 0, -6.183982e-07, -8.940697e-08, 1, -5.032525e-07, 1.481506, 2.2351742e-08)
+shape = SubResource("CylinderShape3D_gkmf0")
+
+[connection signal="area_entered" from="Hitbox" to="Hitbox" method="_on_area_entered"]

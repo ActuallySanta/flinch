@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://cavlpvw6h6spm"]
 
-[ext_resource type="Script" uid="uid://c6irqtdawdwd8" path="res://Script/Player Controller/player_controller.gd" id="1_cvnsp"]
-[ext_resource type="Script" uid="uid://dyd0r47l4kes5" path="res://Script/Player Controller/player_input.gd" id="2_6t5aa"]
+[ext_resource type="Script" uid="uid://c6irqtdawdwd8" path="res://Scripts/Player Controller/player_controller.gd" id="1_cvnsp"]
+[ext_resource type="Script" uid="uid://dyd0r47l4kes5" path="res://Scripts/Player Controller/player_input.gd" id="2_6t5aa"]
 [ext_resource type="PackedScene" uid="uid://djdo6s5jvlld2" path="res://Scenes/samurai.tscn" id="3_samurai"]
+[ext_resource type="Script" uid="uid://qylb2o3ronr6" path="res://Scripts/Attacks/hurtbox_component.gd" id="4_vgqql"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_v0iea"]
 
@@ -15,10 +16,51 @@ shape = SubResource("CylinderShape3D_v0iea")
 [node name="Visual" parent="." unique_id=119489896 instance=ExtResource("3_samurai")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1, 0)
 
+[node name="metarig" parent="Visual/Model" parent_id_path=PackedInt32Array(119489896, 1564375884) index="0" unique_id=46758430]
+transform = Transform3D(99.99999, -2.6263754e-07, -1.1480251e-14, 0, -4.3711384e-06, 99.99999, -2.6263754e-07, -99.99999, -4.3711384e-06, -9.1683475e-08, -0.00044761656, 0.010948434)
+
+[node name="Skeleton3D" parent="Visual/Model/metarig" index="0" unique_id=740081114]
+bones/1/rotation = Quaternion(0.14131832, 0.032614395, 0.0018489137, 0.9894252)
+bones/2/rotation = Quaternion(-0.10958449, 0.009808104, -0.006417557, 0.99390846)
+bones/3/rotation = Quaternion(0.047422323, 0.01114559, -0.005028361, 0.99880016)
+bones/4/rotation = Quaternion(-0.04654554, 0.0023129089, 0.005190874, 0.99890006)
+bones/5/rotation = Quaternion(0.090797015, 0.0028082535, 0.0049404493, 0.9958532)
+bones/6/rotation = Quaternion(0.04754436, 0.0036986861, 0.004314453, 0.99885297)
+bones/9/rotation = Quaternion(-0.3384143, -0.57782274, -0.39676443, 0.6278334)
+bones/10/rotation = Quaternion(-0.31344596, 0.3311174, -0.77803284, 0.43217817)
+bones/11/rotation = Quaternion(0.3593573, 0.12048242, 0.0053704195, 0.9253743)
+bones/12/rotation = Quaternion(0.12810445, -0.23034286, -0.07036864, 0.9620705)
+bones/15/rotation = Quaternion(-0.24978462, 0.6554284, 0.3718479, 0.60807097)
+bones/16/rotation = Quaternion(-0.26190528, -0.2963325, 0.7986312, 0.45363092)
+bones/17/rotation = Quaternion(0.4805281, -0.05830368, -0.098327205, 0.8694972)
+bones/18/rotation = Quaternion(0.1597205, 0.2778774, 0.017803218, 0.947078)
+bones/33/rotation = Quaternion(0.91478837, 0.07348706, -0.061483506, 0.39240512)
+bones/34/rotation = Quaternion(0.30883443, -0.03010929, -0.022748707, 0.9503669)
+bones/35/rotation = Quaternion(-0.53042984, -0.029453803, 0.052023765, 0.8456183)
+bones/36/rotation = Quaternion(-0.012846596, 0.9602469, -0.27885023, -0.0018274275)
+bones/42/rotation = Quaternion(0.9572211, -0.06770499, 0.114522964, 0.25696)
+bones/43/rotation = Quaternion(0.34800828, 0.060565103, -0.005409915, 0.9355174)
+bones/44/rotation = Quaternion(-0.6593779, 0.040068943, -0.072645135, 0.7472203)
+bones/45/rotation = Quaternion(0.009333668, 0.95780885, -0.28722134, 0.0043634702)
+
+[node name="Hitbox" parent="Visual/Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2" parent_id_path=PackedInt32Array(119489896, 1832438754) index="1" unique_id=1765618217 node_paths=PackedStringArray("owner_hurtbox")]
+monitoring = false
+owner_hurtbox = NodePath("../../../../../../../Hurtbox")
+
 [node name="AnimationTree" parent="Visual" index="2" unique_id=623748302]
 active = true
 
 [node name="Input" type="Node" parent="." unique_id=960810105]
 script = ExtResource("2_6t5aa")
 
+[node name="Hurtbox" type="Area3D" parent="." unique_id=608895811 node_paths=PackedStringArray("parent_player")]
+script = ExtResource("4_vgqql")
+parent_player = NodePath("..")
+metadata/_custom_type_script = "uid://qylb2o3ronr6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1152716713]
+shape = SubResource("CylinderShape3D_v0iea")
+
 [editable path="Visual"]
+[editable path="Visual/Model"]
+[editable path="Visual/Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2"]

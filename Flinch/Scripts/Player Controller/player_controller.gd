@@ -54,6 +54,7 @@ func _ready() -> void:
 	input.dash_input.connect(_on_dash_input)
 	input.jump_input.connect(_on_jump_input)
 	input.parry_input.connect(_on_parry_input)
+	input.attack_input.connect(_on_attack_input)
 	input.crouch_input.connect(_on_crouch_input)
 	input.crouch_end_input.connect(_on_crouch_end_input)
 
@@ -109,7 +110,9 @@ func _on_dash_input():
 	velocity.x = (facing_direction*dash_speed)
 
 func _on_attack_input():
-	pass
+	if(is_on_floor()):
+		animation_tree.set("parameters/Attack One Shot/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
 
 func _on_parry_input():
 	pass
