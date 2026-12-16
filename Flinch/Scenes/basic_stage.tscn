@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bkhl3dj5p63ji"]
+
+[ext_resource type="Script" uid="uid://dr124fvbhq7yx" path="res://Scripts/stage.gd" id="1_7u77y"]
+[ext_resource type="Script" uid="uid://qova3hsjlc3n" path="res://Scripts/Round System/stage_info.gd" id="2_00t1j"]
+
+[sub_resource type="Resource" id="Resource_00t1j"]
+script = ExtResource("2_00t1j")
+player_start_positions = Array[Vector3]([Vector3(-5, 1, 0), Vector3(5, 1, 0)])
+player_start_distance = 10.0
+metadata/_custom_type_script = "uid://qova3hsjlc3n"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uof5o"]
+size = Vector3(23, 1, 1)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_uof5o"]
+
+[node name="Basic Stage" type="CSGBox3D" unique_id=2129588413]
+size = Vector3(23, 1, 1)
+script = ExtResource("1_7u77y")
+stage_info = SubResource("Resource_00t1j")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1122950517]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=776857588]
+shape = SubResource("BoxShape3D_uof5o")
+
+[node name="Left World Bound" type="StaticBody3D" parent="." unique_id=195709858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Left World Bound" unique_id=336119152]
+transform = Transform3D(-5.9604645e-08, 1, 0, -1, -5.9604645e-08, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("WorldBoundaryShape3D_uof5o")
+
+[node name="Right World Bound" type="StaticBody3D" parent="." unique_id=424999799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Right World Bound" unique_id=1403846419]
+transform = Transform3D(1.4702742e-07, -1, 0, 1, 1.4702742e-07, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("WorldBoundaryShape3D_uof5o")
+
+[node name="Player 1 Spawn Pos" type="Node3D" parent="." unique_id=1081742594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1, 0)
+
+[node name="Player 2 Spawn Pos" type="Node3D" parent="." unique_id=976787372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 0)
