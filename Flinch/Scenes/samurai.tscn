@@ -9,36 +9,56 @@ animation = &"crouching_3"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t08nw"]
 animation = &"idle"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_t08nw"]
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_t08nw"]
+fadein_time = 0.1
+fadeout_time = 0.1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h370x"]
 animation = &"jump_2"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_kt6fw"]
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_t08nw"]
+xfade_time = 0.1
+input_0/name = "Idle"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "Walking"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "Reverse Walking"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "Crouching"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kt6fw"]
+animation = &"walk_2"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1j6hm"]
 animation = &"walk"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_dbced"]
-
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_t08nw"]
-graph_offset = Vector2(-148.2373, -4.5940185)
+graph_offset = Vector2(-500.67194, 63.58313)
 nodes/output/position = Vector2(768, 96)
 nodes/Idle/node = SubResource("AnimationNodeAnimation_t08nw")
 nodes/Idle/position = Vector2(-192, 64)
 nodes/Walk/node = SubResource("AnimationNodeAnimation_1j6hm")
-nodes/Walk/position = Vector2(-192, 352)
+nodes/Walk/position = Vector2(-192, 256)
 nodes/Jump/node = SubResource("AnimationNodeAnimation_h370x")
 nodes/Jump/position = Vector2(144, 320)
-nodes/IdleToWalk/node = SubResource("AnimationNodeBlend2_t08nw")
-nodes/IdleToWalk/position = Vector2(16.735998, 35.23562)
 nodes/Crouch/node = SubResource("AnimationNodeAnimation_ki108")
-nodes/Crouch/position = Vector2(368, 336)
-nodes/WalkToJump/node = SubResource("AnimationNodeBlend2_dbced")
-nodes/WalkToJump/position = Vector2(288, 32)
-nodes/JumpToCrouch/node = SubResource("AnimationNodeBlend2_kt6fw")
-nodes/JumpToCrouch/position = Vector2(480, 48)
-node_connections = [&"output", 0, &"JumpToCrouch", &"IdleToWalk", 0, &"Idle", &"IdleToWalk", 1, &"Walk", &"WalkToJump", 0, &"IdleToWalk", &"WalkToJump", 1, &"Jump", &"JumpToCrouch", 0, &"WalkToJump", &"JumpToCrouch", 1, &"Crouch"]
+nodes/Crouch/position = Vector2(-384, 256)
+nodes/Movement/node = SubResource("AnimationNodeTransition_t08nw")
+nodes/Movement/position = Vector2(32, 32)
+"nodes/Jump One Shot/node" = SubResource("AnimationNodeOneShot_t08nw")
+"nodes/Jump One Shot/position" = Vector2(416, 224)
+"nodes/Reverse Walking/node" = SubResource("AnimationNodeAnimation_kt6fw")
+"nodes/Reverse Walking/position" = Vector2(-192, 432)
+node_connections = [&"output", 0, &"Jump One Shot", &"Movement", 0, &"Idle", &"Movement", 1, &"Walk", &"Movement", 2, &"Reverse Walking", &"Movement", 3, &"Crouch", &"Jump One Shot", 0, &"Movement", &"Jump One Shot", 1, &"Jump"]
 
 [node name="Samurai" type="Node3D" unique_id=1598686784]
 
@@ -53,6 +73,11 @@ autoplay = &"idle"
 root_node = NodePath("../Model")
 tree_root = SubResource("AnimationNodeBlendTree_t08nw")
 anim_player = NodePath("../AnimationPlayer")
-parameters/IdleToWalk/blend_amount = 0.0
-parameters/WalkToJump/blend_amount = 0.0
-parameters/JumpToCrouch/blend_amount = 0.0
+parameters/Movement/current_state = "Idle"
+parameters/Movement/transition_request = ""
+parameters/Movement/current_index = 0
+parameters/Movement/observer = null
+"parameters/Jump One Shot/active" = false
+"parameters/Jump One Shot/internal_active" = false
+"parameters/Jump One Shot/request" = 0
+"parameters/Jump One Shot/observer" = null

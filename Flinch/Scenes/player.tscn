@@ -13,7 +13,11 @@ script = ExtResource("1_cvnsp")
 shape = SubResource("CylinderShape3D_v0iea")
 
 [node name="Visual" parent="." unique_id=119489896 instance=ExtResource("3_samurai")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, -1, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1, 0)
+
+[node name="AnimationTree" parent="Visual" index="2" unique_id=623748302]
+parameters/Movement/current_state = ""
+parameters/Movement/current_index = -1
 
 [node name="Input" type="Node" parent="." unique_id=960810105]
 script = ExtResource("2_6t5aa")

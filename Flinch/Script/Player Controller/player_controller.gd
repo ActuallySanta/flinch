@@ -10,8 +10,9 @@ enum AnimStates
 {
 	IDLE,
 	WALK,
+	REVERSE_WALK,
 	IN_AIR,
-	CROUCH,
+	CROUCH_IDLE,
 	ATTACK,
 	PARRY,
 	HURT,
@@ -23,7 +24,6 @@ const MAX_SPEED : float = 15.00
 @export var curr_player : Players
 @export_category("ANIMATION")
 @export var curr_anim : AnimStates = AnimStates.IDLE
-@export var anim_blend_speed : int = 15
 
 @export_category("MOVEMENT VALUES")
 @export var move_speed : float = 5.0;
@@ -43,9 +43,6 @@ var is_dashing : bool = false
 
 var facing_direction : float = 0
 
-var walk_val :float = 0
-var in_air_val : float = 0
-var crouch_val : float = 0
 
 var other_player : PlayerController
 
@@ -56,13 +53,12 @@ func _ready() -> void:
 	input.dash_input.connect(_on_dash_input)
 	input.jump_input.connect(_on_jump_input)
 	input.parry_input.connect(_on_parry_input)
-	input.crouch_input.connect(_on_crouch_input)
+	input.CROUCH_IDLE_input.connect(_on_CROUCH_IDLE_input)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	set_anim_state()
-	update_anim_tree()
 	pass
 
 func _physics_process(delta: float) -> void:
@@ -114,12 +110,15 @@ func _on_attack_input():
 func _on_parry_input():
 	pass
 
-func _on_crouch_input():
+func _on_CROUCH_IDLE_input():
+	curr_anim = AnimStates.CROUCH_IDLE
+	
 	pass
 
 func _on_jump_input():
 	if(is_on_floor()):
 		velocity.y = jump_speed
+		animation_tree.set("parameters/Jump One Shot/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	pass
 
 func set_anim_state():
@@ -127,35 +126,27 @@ func set_anim_state():
 		curr_anim = AnimStates.IN_AIR
 		return
 	
-	if(velocity.x >0.1 || velocity.x <-0.1):
+	if(curr_anim == AnimStates.CROUCH_IDLE):return
+	
+	if(velocity.x >0.1):
 		curr_anim = AnimStates.WALK
+	else : if(velocity.x <-0.1):
+		curr_anim = AnimStates.REVERSE_WALK
+			
 	else:
 		curr_anim = AnimStates.IDLE
 
 func determine_anim(delta :float):
 	match curr_anim:
 		AnimStates.IDLE:
-			walk_val = lerpf(walk_val,0,anim_blend_speed*delta)
-			in_air_val = lerpf(in_air_val,0,anim_blend_speed*delta)
-			crouch_val = lerpf(crouch_val,0,anim_blend_speed*delta)
+			animation_tree.set("parameters/Movement/transition_request","Idle")
 		AnimStates.WALK:
-			walk_val = lerpf(walk_val,1,anim_blend_speed*delta)
-			in_air_val = lerpf(in_air_val,0,anim_blend_speed*delta)
-			crouch_val = lerpf(crouch_val,0,anim_blend_speed*delta)
-		AnimStates.IN_AIR:
-			walk_val = lerpf(walk_val,0,anim_blend_speed*delta)
-			in_air_val = lerpf(in_air_val,1,anim_blend_speed*delta)
-			crouch_val = lerpf(crouch_val,0,anim_blend_speed*delta)
-		AnimStates.CROUCH:
-			walk_val = lerpf(walk_val,0,anim_blend_speed*delta)
-			in_air_val = lerpf(in_air_val,0,anim_blend_speed*delta)
-			crouch_val = lerpf(crouch_val,1,anim_blend_speed*delta)
+			animation_tree.set("parameters/Movement/transition_request","Walking")
+		AnimStates.REVERSE_WALK:
+			animation_tree.set("parameters/Movement/transition_request","Reverse Walking")
+		AnimStates.CROUCH_IDLE:
+			animation_tree.set("parameters/Movement/transition_request","CROUCH_IDLEing")
 
-func update_anim_tree():
-	animation_tree["parameters/IdleToWalk/blend_amount"] = walk_val
-	animation_tree["parameters/WalkToJump/blend_amount"] = in_air_val
-	animation_tree["parameters/JumpToCrouch/blend_amount"] = crouch_val
-	pass
 	
 func find_other_player() -> PlayerController:
 	var _players : Array[Node] = get_tree().get_nodes_in_group("Players")
