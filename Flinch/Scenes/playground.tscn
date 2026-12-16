@@ -5,6 +5,8 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_uof5o"]
 size = Vector3(23, 1, 1)
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_uof5o"]
+
 [node name="Playground" type="Node3D" unique_id=658436928]
 
 [node name="Stage" type="CSGBox3D" parent="." unique_id=697104769]
@@ -15,6 +17,20 @@ size = Vector3(23, 1, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Stage/StaticBody3D" unique_id=1726180847]
 shape = SubResource("BoxShape3D_uof5o")
+
+[node name="Left World Bound" type="StaticBody3D" parent="Stage" unique_id=375013485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stage/Left World Bound" unique_id=118743801]
+transform = Transform3D(-5.9604645e-08, 1, 0, -1, -5.9604645e-08, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("WorldBoundaryShape3D_uof5o")
+
+[node name="Right World Bound" type="StaticBody3D" parent="Stage" unique_id=871533939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stage/Right World Bound" unique_id=750892743]
+transform = Transform3D(1.4702742e-07, -1, 0, 1, 1.4702742e-07, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("WorldBoundaryShape3D_uof5o")
 
 [node name="Player" parent="." unique_id=782148648 instance=ExtResource("1_uof5o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1, 0)
