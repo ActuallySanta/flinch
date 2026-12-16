@@ -24,6 +24,10 @@ EventBus="*uid://d0p1bt8mijofd"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+Players=""
+
 [gui]
 
 common/auto_focus_strategy=1
@@ -332,6 +336,7 @@ joypads/ignore_joypad_on_unfocused_application=true
 [physics]
 
 3d/physics_engine="Jolt Physics"
+3d/default_gravity=19.6
 
 [rendering]
 
