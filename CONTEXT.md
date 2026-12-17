@@ -37,12 +37,8 @@ _Avoid_: Block, counter
 An Attack that reaches a Fighter from behind, usually after jumping over them.
 
 **Cancel**:
-Ending an Action early by choice. The Fighter returns to neutral after Cancel Lag, and the Cancel spends Cancel Meter.
+Ending an Action early by choice. The Fighter returns to neutral immediately, with no lag, and the Cancel spends Cancel Meter.
 _Avoid_: Feint (a feint is the *intent* behind some Cancels, not the mechanic)
-
-**Cancel Lag**:
-The short window after a Cancel when the Fighter can't act and can be hit.
-_Avoid_: Cancel recovery
 
 **Cancel Meter**:
 A per-Fighter resource, split into sections, that Cancels spend. A Fighter with an empty meter can't Cancel. It refills slowly over time and in a burst on each Commitment, carries over through Separation, and gets back half its sections at the start of each Round. It exists so that Fighters eventually have to commit to their Actions.
