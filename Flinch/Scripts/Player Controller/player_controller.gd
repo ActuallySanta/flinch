@@ -135,7 +135,10 @@ func _on_dash_input():
 
 func _on_attack_input():
 	if(is_stunned): return
+	# Mid-slash presses are ignored, so a slash can't be restarted to hit again.
+	if(animation_tree.get("parameters/Attack One Shot/active")): return
 	if(is_on_floor()):
+		hitbox.begin_slash()
 		animation_tree.set("parameters/Attack One Shot/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 
