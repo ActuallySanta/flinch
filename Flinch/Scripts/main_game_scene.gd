@@ -12,21 +12,19 @@ class_name MainGameScene
 @onready var countdown_text: Label = $"Game UI/VBoxContainer/Countdown Text"
 @onready var winner_text: Label = $"Game UI/VBoxContainer/Winner Text"
 
+@onready var p_1_stamina_bar: ProgressBar = $"Game UI/Upper UI/HBoxContainer/Player 1 Stamina/VBoxContainer/P1 Stamina Bar"
+@onready var p_2_stamina_bar: ProgressBar = $"Game UI/Upper UI/HBoxContainer/Player 2 Stamina/VBoxContainer/P2 Stamina Bar"
+
 var player_one_score : int = 0
 var player_two_score : int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	EventBus.round_end.connect(end_round)
-	
+	EventBus.stamina_use.connect(update_stamina_bars)
 	start_round(stage.stage_info)
 	pass # Replace with function body.
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-	
 var curr_stage : Stage
 
 func end_round(_winner : PlayerController):
@@ -72,4 +70,15 @@ func start_round(_info : StageInfo):
 	countdown_text.visible = false
 	player_one.can_move = true;
 	player_two.can_move = true;
+	pass
+
+func initialize_stamina_bars():
+	p_1_stamina_bar.max_value = player_one.max_cancel_stamina
+	p_1_stamina_bar.value = p_1_stamina_bar.max_value
+
+func update_stamina_bars(_user:PlayerController):
+	if(_user == player_one):
+		p_1_stamina_bar.value = player_one.curr_cancel_stamina
+	elif(_user == player_two):
+		p_2_stamina_bar.value = player_two.curr_cancel_stamina
 	pass

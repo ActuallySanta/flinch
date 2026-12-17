@@ -144,6 +144,7 @@ func _on_attack_input():
 	# Mid-slash presses are ignored, so a slash can't be restarted to hit again.
 	if(is_attacking()): return
 	if(is_on_floor()):
+		can_move = false
 		hitbox.begin_slash()
 		animation_tree.set("parameters/Attack One Shot/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
@@ -208,10 +209,12 @@ func _on_crouch_input():
 			curr_cancel_stamina -=1
 			animation_tree.set("parameters/Attack One Shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 			hitbox.end_slash()
+			EventBus.stamina_use.emit(self)
 		elif (is_dashing):
 			curr_cancel_stamina -=1
 			is_dashing = false
 			velocity.x = 0
+			EventBus.stamina_use.emit(self)
 		print(curr_cancel_stamina)
 	
 	if(!can_move): return

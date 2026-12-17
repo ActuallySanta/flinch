@@ -15,6 +15,8 @@ signal landed(target : Hurtbox)
 ## Emitted on the attacker's side when the attack is parried.
 signal got_parried(by : ParryHurtbox)
 
+signal ended
+
 var _pending : Array[Hurtbox] = []
 ## True once this slash has hit or been parried.
 var _has_connected : bool = false
@@ -33,6 +35,9 @@ func end_slash() -> void:
 	# turn monitoring back on, and a contact may already be queued this frame.
 	_has_connected = true
 	_pending.clear()
+	
+	ended.emit()
+	
 	# Deferred, because monitoring can't change while overlaps are processed.
 	set_deferred("monitoring", false)
 
