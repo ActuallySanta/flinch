@@ -7,6 +7,11 @@ class_name MainGameScene
 @export var player_one : PlayerController
 @export var player_two:PlayerController
 
+@onready var player_scores: Label = $"Game UI/Upper UI/VBoxContainer/Player Scores"
+
+var player_one_score : int = 0
+var player_two_score : int = 0
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	EventBus.round_end.connect(end_round)
@@ -23,6 +28,13 @@ var curr_stage : Stage
 
 func end_round(_winner : PlayerController):
 	print(str(_winner.curr_player) + " WINS!")
+	
+	if(_winner == player_one):
+		player_one_score +=1
+	elif(_winner == player_two):
+		player_two_score +=1
+	
+	player_scores.text = str(player_one_score) + " - " + str(player_two_score)
 	
 	await get_tree().create_timer(round_over_wait_timer).timeout
 	#Start the next round

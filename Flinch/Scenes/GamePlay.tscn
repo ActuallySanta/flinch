@@ -5,6 +5,15 @@
 [ext_resource type="PackedScene" uid="uid://cavlpvw6h6spm" path="res://Scenes/player.tscn" id="3_38ig2"]
 [ext_resource type="Script" uid="uid://clmmdgy0mpj2u" path="res://Scripts/UI/return_to_scene_on_cancel.gd" id="4_menu"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_38ig2"]
+font_size = 42
+
+[sub_resource type="LabelSettings" id="LabelSettings_0wac4"]
+font_size = 56
+
+[sub_resource type="LabelSettings" id="LabelSettings_et1d6"]
+font_size = 48
+
 [node name="GamePlay" type="Node3D" unique_id=2137255040 node_paths=PackedStringArray("stage", "player_one", "player_two")]
 script = ExtResource("1_36rfc")
 stage = NodePath("Basic Stage")
@@ -30,3 +39,67 @@ transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49
 [node name="ReturnToMenu" type="Node" parent="." unique_id=79070316]
 script = ExtResource("4_menu")
 target_scene = "uid://celzdi2j5emp6"
+
+[node name="Game UI" type="Control" parent="." unique_id=1705810845]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+
+[node name="Upper UI" type="Control" parent="Game UI" unique_id=221068325]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Game UI/Upper UI" unique_id=841737260]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.0
+offset_right = 24.0
+offset_bottom = 58.0
+grow_horizontal = 2
+
+[node name="Game Timer" type="Label" parent="Game UI/Upper UI/VBoxContainer" unique_id=1833988658]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "00"
+label_settings = SubResource("LabelSettings_38ig2")
+
+[node name="Player Scores" type="Label" parent="Game UI/Upper UI/VBoxContainer" unique_id=1938455765]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "0 - 0"
+label_settings = SubResource("LabelSettings_38ig2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Game UI" unique_id=1190428647]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Winner Text" type="Label" parent="Game UI/VBoxContainer" unique_id=511319023]
+layout_mode = 2
+text = "PLAYER ONE WINS!"
+label_settings = SubResource("LabelSettings_0wac4")
+
+[node name="Countdown Text" type="Label" parent="Game UI/VBoxContainer" unique_id=1182002852]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "3"
+label_settings = SubResource("LabelSettings_et1d6")
