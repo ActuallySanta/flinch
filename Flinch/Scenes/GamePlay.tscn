@@ -94,11 +94,13 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Winner Text" type="Label" parent="Game UI/VBoxContainer" unique_id=511319023]
+visible = false
 layout_mode = 2
 text = "PLAYER ONE WINS!"
 label_settings = SubResource("LabelSettings_0wac4")
 
 [node name="Countdown Text" type="Label" parent="Game UI/VBoxContainer" unique_id=1182002852]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 text = "3"

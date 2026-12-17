@@ -8,6 +8,8 @@ class_name MainGameScene
 @export var player_two:PlayerController
 
 @onready var player_scores: Label = $"Game UI/Upper UI/VBoxContainer/Player Scores"
+@onready var countdown_text: Label = $"Game UI/VBoxContainer/Countdown Text"
+@onready var winner_text: Label = $"Game UI/VBoxContainer/Winner Text"
 
 var player_one_score : int = 0
 var player_two_score : int = 0
@@ -28,7 +30,8 @@ var curr_stage : Stage
 
 func end_round(_winner : PlayerController):
 	print(str(_winner.curr_player) + " WINS!")
-	
+	winner_text.text = str(PlayerController.Players.keys()[_winner.curr_player]) + " WINS!"
+	winner_text.visible = true
 	if(_winner == player_one):
 		player_one_score +=1
 	elif(_winner == player_two):
@@ -37,6 +40,9 @@ func end_round(_winner : PlayerController):
 	player_scores.text = str(player_one_score) + " - " + str(player_two_score)
 	
 	await get_tree().create_timer(round_over_wait_timer).timeout
+	
+	winner_text.visible = false
+	
 	#Start the next round
 	start_round(stage.stage_info)
 
@@ -50,10 +56,16 @@ func start_round(_info : StageInfo):
 	player_one.position = _info.player_start_positions[0]
 	player_two.position = _info.player_start_positions[1]
 	
-	for countdown in range(3,0,-1):
-		await get_tree().create_timer(countdown_interval_timer).timeout
-		print(countdown)
+	countdown_text.visible = true
 	
+	for countdown in range(3,0,-1):
+		countdown_text.text = str(countdown)
+		await get_tree().create_timer(countdown_interval_timer).timeout
+	
+	countdown_text.text = "FIGHT"
+	await get_tree().create_timer(countdown_interval_timer).timeout
+	
+	countdown_text.visible = false
 	player_one.can_move = true;
 	player_two.can_move = true;
 	pass
