@@ -29,14 +29,14 @@ const MAX_SPEED : float = 15.00
 @export var move_speed : float = 5.0;
 @export var jump_downforce : float = 1.0
 @export var downforce_start_value : float = 1.5
-@export var jump_speed : float = 30.0;
+@export var jump_speed : float = 25.0;
 @export var dash_speed : float = 50.0;
 @export var ground_dash_decay : float = 0.15
 @export var air_dash_decay : float = 0.05 
 
 @export_category("COMBAT")
 ## Seconds the attacker can't move or attack after being parried.
-@export var parry_stun_time : float = 0.6
+@export var parry_stun_time : float = 1.2
 ## Seconds a player can't move, attack or parry after a parry that caught
 ## nothing. This is the opening the other player gets to punish a guessed parry,
 ## so it should cover their reaction time plus the attack's startup.
@@ -53,6 +53,7 @@ const MAX_SPEED : float = 15.00
 
 var can_move : bool = true
 var is_dashing : bool = false
+
 ## True while locked out of acting: staggered by a parry, or recovering from a missed one.
 var is_stunned : bool = false
 var _stun_timer : SceneTreeTimer
@@ -134,7 +135,7 @@ func _on_dash_input():
 	velocity.x = (facing_direction*dash_speed)
 
 func _on_attack_input():
-	if(is_stunned): return
+	if(is_stunned || can_move == false): return
 	# Mid-slash presses are ignored, so a slash can't be restarted to hit again.
 	if(animation_tree.get("parameters/Attack One Shot/active")): return
 	if(is_on_floor()):
@@ -143,7 +144,7 @@ func _on_attack_input():
 
 
 func _on_parry_input():
-	if(is_stunned or is_parry_window_open()): return
+	if(is_stunned or is_parry_window_open() || !can_move): return
 	for _parry_box in parry_hurtboxes:
 		_parry_box.open_window()
 	if(is_on_floor()):
@@ -187,6 +188,8 @@ func _on_stun_timeout(timer : SceneTreeTimer):
 	if(timer == _stun_timer): is_stunned = false
 
 func _on_crouch_input():
+	if(!can_move): return
+	
 	curr_anim = AnimStates.CROUCH
 	velocity.x = 0
 	can_move = false
