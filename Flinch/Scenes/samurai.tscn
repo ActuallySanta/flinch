@@ -13,6 +13,10 @@ radius = 0.25
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gb8qw"]
 animation = &"slash"
+use_custom_timeline = true
+timeline_length = 1.0666667
+stretch_time_scale = false
+start_offset = 0.2
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_kt6fw"]
 fadein_time = 0.1
