@@ -242,8 +242,10 @@ func _on_crouch_input():
 	pass
 
 func _on_crouch_end_input():
-	curr_anim = AnimStates.IDLE
-	can_move = true
+	# Make sure that the user was actually crouching
+	if(curr_anim == AnimStates.CROUCH):
+		curr_anim = AnimStates.IDLE
+		can_move = true
 
 
 func _on_jump_input():

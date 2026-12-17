@@ -8,7 +8,7 @@ class_name MainGameScene
 @export var player_one : PlayerController
 @export var player_two:PlayerController
 
-@onready var player_scores: Label = $"Game UI/Upper UI/VBoxContainer/Player Scores"
+@onready var player_scores: Label = $"Game UI/Upper UI/HBoxContainer/Center UI Container/Player Scores"
 @onready var countdown_text: Label = $"Game UI/VBoxContainer/Countdown Text"
 @onready var winner_text: Label = $"Game UI/VBoxContainer/Winner Text"
 
@@ -37,6 +37,9 @@ func end_round(_winner : PlayerController):
 		player_two_score +=1
 	
 	player_scores.text = str(player_one_score) + " - " + str(player_two_score)
+	
+	player_one.can_move = false;
+	player_two.can_move = false;
 	
 	await get_tree().create_timer(round_over_wait_timer).timeout
 	
@@ -68,6 +71,12 @@ func start_round(_info : StageInfo):
 	await get_tree().create_timer(countdown_interval_timer).timeout
 	
 	countdown_text.visible = false
+	
+	player_one.curr_cancel_stamina = player_one.max_cancel_stamina
+	player_two.curr_cancel_stamina = player_two.max_cancel_stamina
+	
+	initialize_stamina_bars()
+	
 	player_one.can_move = true;
 	player_two.can_move = true;
 	pass
@@ -75,6 +84,9 @@ func start_round(_info : StageInfo):
 func initialize_stamina_bars():
 	p_1_stamina_bar.max_value = player_one.max_cancel_stamina
 	p_1_stamina_bar.value = p_1_stamina_bar.max_value
+	
+	p_2_stamina_bar.max_value = player_two.max_cancel_stamina
+	p_2_stamina_bar.value = p_2_stamina_bar.max_value
 
 func update_stamina_bars(_user:PlayerController):
 	if(_user == player_one):
