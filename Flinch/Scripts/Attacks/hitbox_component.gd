@@ -24,6 +24,18 @@ func begin_slash() -> void:
 	_has_connected = false
 	_pending.clear()
 
+## Shuts this slash off: it stops touching hurtboxes and ignores any contact
+## still waiting to resolve, until begin_slash() starts the next slash.
+## Use it when a slash ends early (cancelled or parried), since the slash
+## animation's own key that switches monitoring off never gets to play.
+func end_slash() -> void:
+	# The flag, not monitoring, is what blocks a hit: the slash animation may
+	# turn monitoring back on, and a contact may already be queued this frame.
+	_has_connected = true
+	_pending.clear()
+	# Deferred, because monitoring can't change while overlaps are processed.
+	set_deferred("monitoring", false)
+
 func _on_area_entered(area: Area3D) -> void:
 	if _has_connected: return
 	if not (area is Hurtbox): return
@@ -43,9 +55,6 @@ func _resolve_contacts() -> void:
 	_pending.clear()
 	if _best == null or _has_connected: return
 
-	# The slash animation may keep turning monitoring back on, so the flag,
-	# not monitoring, is what stops a second hit. Turning monitoring off
-	# also covers a slash cut short before its own key switches it off.
-	_has_connected = true
-	set_deferred("monitoring", false)
+	# Each slash connects once: shut it off before handing over the hit.
+	end_slash()
 	_best.receive_hit(self)
