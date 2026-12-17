@@ -3,11 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://dr6y83rf08x4r" path="res://Visuals/Models/Samurai.fbx" id="1_model"]
 [ext_resource type="PackedScene" uid="uid://d1ge5pplsobem" path="res://Scenes/samurai_katana.tscn" id="2_1j6hm"]
 [ext_resource type="AnimationLibrary" uid="uid://jkr6w53qjevg" path="res://Visuals/Animations/Samurai/samurai_animations.res" id="2_anims"]
-[ext_resource type="Script" uid="uid://cdcgfo5q3tnby" path="res://Scripts/Attacks/hitbox_component.gd" id="3_h370x"]
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_gkmf0"]
-height = 5.0
-radius = 0.25
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ki108"]
 
@@ -17,6 +12,7 @@ use_custom_timeline = true
 timeline_length = 1.0666667
 stretch_time_scale = false
 start_offset = 0.2
+loop_mode = 0
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_kt6fw"]
 fadein_time = 0.1
@@ -148,15 +144,8 @@ bone_idx = 13
 [node name="Samurai Katana2" parent="Model/metarig/Skeleton3D/BoneAttachment3D" unique_id=1832438754 instance=ExtResource("2_1j6hm")]
 transform = Transform3D(0.0033469612, -0.0009146998, 0.0019902703, 0.00025535555, -0.003446811, -0.0020135266, 0.0021754643, 0.0018118555, -0.0028256923, -0.0004231889, -0.0007051497, 0.0015118234)
 
-[node name="Attack Hitbox" parent="Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2" index="1" unique_id=1765618217]
-transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0.1418316, -0.2661245)
+[node name="Hitbox" parent="Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2" index="1" unique_id=1765618217]
 monitoring = false
-script = ExtResource("3_h370x")
-metadata/_custom_type_script = "uid://cdcgfo5q3tnby"
-
-[node name="CollisionShape3D" parent="Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2/Attack Hitbox" index="0" unique_id=37056962]
-transform = Transform3D(1.0000004, -5.9604645e-08, -2.2351742e-08, -6.5006316e-07, 0.99999976, 0, -6.183982e-07, -8.940697e-08, 1, -5.032525e-07, 1.481506, 2.2351742e-08)
-shape = SubResource("CylinderShape3D_gkmf0")
 
 [node name="Parry Hurtbox Component" parent="Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2" index="2" unique_id=1464920176]
 parry_window = 0.2
@@ -195,8 +184,6 @@ parameters/Movement/observer = null
 "parameters/Block One Shot/internal_active" = false
 "parameters/Block One Shot/request" = 0
 "parameters/Block One Shot/observer" = null
-
-[connection signal="area_entered" from="Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2/Attack Hitbox" to="Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2/Attack Hitbox" method="_on_area_entered"]
 
 [editable path="Model"]
 [editable path="Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2"]

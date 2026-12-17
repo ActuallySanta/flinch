@@ -24,6 +24,7 @@ shape = SubResource("CylinderShape3D_gkmf0")
 monitoring = false
 monitorable = false
 script = ExtResource("4_parry")
+parry_window = 0.2
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Parry Hurtbox Component" index="1" unique_id=1272414532]
 transform = Transform3D(1.0000004, -5.9604645e-08, -2.2351742e-08, -8.969376e-07, 0.70710653, 0.70710677, 2.2390509e-08, -0.70710665, 0.70710677, -5.032525e-07, 1.1894145, -1.3137074)
