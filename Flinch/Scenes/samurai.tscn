@@ -143,10 +143,10 @@ bone_idx = 13
 [node name="Samurai Katana2" parent="Model/metarig/Skeleton3D/BoneAttachment3D" unique_id=1832438754 instance=ExtResource("2_1j6hm")]
 transform = Transform3D(0.0033469612, -0.0009146998, 0.0019902703, 0.00025535555, -0.003446811, -0.0020135266, 0.0021754643, 0.0018118555, -0.0028256923, -0.0004231889, -0.0007051497, 0.0015118234)
 
-[node name="Attack Hitbox" parent="Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2" index="1" unique_id=1765618217]
+[node name="Hitbox" parent="Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2" index="1" unique_id=1765618217]
 monitoring = false
 
-[node name="CollisionShape3D" parent="Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2/Attack Hitbox" index="0" unique_id=37056962]
+[node name="CollisionShape3D" parent="Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2/Hitbox" index="0" unique_id=37056962]
 shape = SubResource("CylinderShape3D_gkmf0")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=928552753]

@@ -12,7 +12,7 @@
 script = ExtResource("1_cvnsp")
 hurtbox = NodePath("Hurtbox")
 parry_hurtboxes = [NodePath("ParryHurtbox"), NodePath("Visual/Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2/Parry Hurtbox Component")]
-hitbox = NodePath("Visual/Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2/Attack Hitbox")
+hitbox = NodePath("Visual/Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2/Hitbox")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=795838542]
 shape = SubResource("CylinderShape3D_v0iea")
@@ -47,7 +47,7 @@ bones/43/rotation = Quaternion(0.33463135, 0.05895884, 0.0015743453, 0.94050163)
 bones/44/rotation = Quaternion(-0.6543434, 0.045263436, -0.08225896, 0.75034624)
 bones/45/rotation = Quaternion(0.009524188, 0.95814204, -0.2860986, 0.004553034)
 
-[node name="Attack Hitbox" parent="Visual/Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2" parent_id_path=PackedInt32Array(119489896, 1832438754) index="1" unique_id=1765618217 node_paths=PackedStringArray("owner_hurtbox", "owner_player_controller")]
+[node name="Hitbox" parent="Visual/Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2" parent_id_path=PackedInt32Array(119489896, 1832438754) index="1" unique_id=1765618217 node_paths=PackedStringArray("owner_hurtbox", "owner_player_controller")]
 owner_hurtbox = NodePath("../../../../../../../Hurtbox")
 owner_player_controller = NodePath("../../../../../../..")
 
