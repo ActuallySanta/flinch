@@ -47,6 +47,11 @@ const MAX_SPEED : float = 15.00
 @export var parry_hurtboxes : Array[ParryHurtbox] = []
 @export var hitbox : Hitbox
 
+@export_category("CANCELLING MECHANIC")
+@export var max_cancel_stamina : int = 6
+@export var cancel_stamina_refill_rate : float = 0.15
+@onready var curr_cancel_stamina : int = max_cancel_stamina
+
 @onready var visual: Node3D = $Visual
 @onready var animation_tree: AnimationTree = $Visual/AnimationTree
 @onready var input: PlayerInput = $Input
@@ -137,7 +142,7 @@ func _on_dash_input():
 func _on_attack_input():
 	if(is_stunned || can_move == false): return
 	# Mid-slash presses are ignored, so a slash can't be restarted to hit again.
-	if(animation_tree.get("parameters/Attack One Shot/active")): return
+	if(is_attacking()): return
 	if(is_on_floor()):
 		hitbox.begin_slash()
 		animation_tree.set("parameters/Attack One Shot/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
@@ -188,6 +193,18 @@ func _on_stun_timeout(timer : SceneTreeTimer):
 	if(timer == _stun_timer): is_stunned = false
 
 func _on_crouch_input():
+	
+	if(curr_cancel_stamina > 0):
+		if(is_attacking()):
+			curr_cancel_stamina -=1
+			animation_tree.set("parameters/Attack One Shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+			hitbox.end_slash()
+		elif (is_dashing):
+			curr_cancel_stamina -=1
+			is_dashing = false
+			velocity.x = 0
+	print(curr_cancel_stamina)
+	
 	if(!can_move): return
 	
 	curr_anim = AnimStates.CROUCH
@@ -242,4 +259,6 @@ func find_other_player() -> PlayerController:
 		if(player != self):
 			return player as PlayerController
 	return null
-	
+
+func is_attacking()-> bool:
+	return animation_tree.get("parameters/Attack One Shot/active")
