@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ck8hjnqww0duc" path="res://Visuals/Models/Samurai Katana.glb" id="1_gyexl"]
 [ext_resource type="Script" uid="uid://cdcgfo5q3tnby" path="res://Scripts/Attacks/hitbox_component.gd" id="2_1fhrx"]
 [ext_resource type="PackedScene" uid="uid://bv3rxq863mvi6" path="res://Scenes/hurtbox_component.tscn" id="3_gkmf0"]
+[ext_resource type="Script" uid="uid://bys0rn73w0tna" path="res://Scripts/Attacks/parry_hurtbox_component.gd" id="4_parry"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_gkmf0"]
 height = 5.0
@@ -21,6 +22,8 @@ shape = SubResource("CylinderShape3D_gkmf0")
 
 [node name="Parry Hurtbox Component" parent="." index="2" unique_id=1464920176 instance=ExtResource("3_gkmf0")]
 monitoring = false
+monitorable = false
+script = ExtResource("4_parry")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Parry Hurtbox Component" index="1" unique_id=1272414532]
 transform = Transform3D(1.0000004, -5.9604645e-08, -2.2351742e-08, -8.969376e-07, 0.70710653, 0.70710677, 2.2390509e-08, -0.70710665, 0.70710677, -5.032525e-07, 1.1894145, -1.3137074)

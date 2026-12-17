@@ -34,12 +34,28 @@ const MAX_SPEED : float = 15.00
 @export var ground_dash_decay : float = 0.15
 @export var air_dash_decay : float = 0.05 
 
+@export_category("COMBAT")
+## Seconds the attacker can't move or attack after being parried.
+@export var parry_stun_time : float = 0.6
+## Seconds a player can't move, attack or parry after a parry that caught
+## nothing. This is the opening the other player gets to punish a guessed parry,
+## so it should cover their reaction time plus the attack's startup.
+@export var parry_whiff_recovery : float = 0.6
+@export var hurtbox : Hurtbox
+## Every ParryHurtbox this player has (the body one and the sword one).
+## They all open and close together as a single parry window.
+@export var parry_hurtboxes : Array[ParryHurtbox] = []
+@export var hitbox : Hitbox
+
 @onready var visual: Node3D = $Visual
 @onready var animation_tree: AnimationTree = $Visual/AnimationTree
 @onready var input: PlayerInput = $Input
 
 var can_move : bool = true
 var is_dashing : bool = false
+## True while locked out of acting: staggered by a parry, or recovering from a missed one.
+var is_stunned : bool = false
+var _stun_timer : SceneTreeTimer
 
 var facing_direction : float = 0
 ## Which way the body faces on X, set by the face-the-other-player logic: 1 = +X, -1 = -X.
@@ -57,6 +73,12 @@ func _ready() -> void:
 	input.attack_input.connect(_on_attack_input)
 	input.crouch_input.connect(_on_crouch_input)
 	input.crouch_end_input.connect(_on_crouch_end_input)
+
+	hurtbox.hurt.connect(_on_hurt)
+	for _parry_box in parry_hurtboxes:
+		_parry_box.parried.connect(_on_parried_attack)
+		_parry_box.missed.connect(_on_parry_missed)
+	hitbox.got_parried.connect(_on_attack_parried)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -83,7 +105,9 @@ func _physics_process(delta: float) -> void:
 	if(!is_on_floor()):
 		velocity.y -= jump_downforce
 	
-	if(can_move && !is_dashing):
+	if(is_stunned):
+		if(is_on_floor()): velocity.x = 0
+	elif(can_move && !is_dashing):
 		if(is_on_floor()): #Make it so that you can't move in air but you can still change dash direction
 			velocity.x = input.input_X*move_speed
 		if(input.input_X != 0): facing_direction = input.input_X
@@ -110,14 +134,54 @@ func _on_dash_input():
 	velocity.x = (facing_direction*dash_speed)
 
 func _on_attack_input():
+	if(is_stunned): return
 	if(is_on_floor()):
 		animation_tree.set("parameters/Attack One Shot/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 
 func _on_parry_input():
+	if(is_stunned or is_parry_window_open()): return
+	for _parry_box in parry_hurtboxes:
+		_parry_box.open_window()
 	if(is_on_floor()):
 		animation_tree.set("parameters/Block One Shot/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-	pass
+
+func is_parry_window_open() -> bool:
+	for _parry_box in parry_hurtboxes:
+		if(_parry_box.is_window_open()): return true
+	return false
+
+## Defender side: an attack hit our body, so the attacker wins the round.
+func _on_hurt(by : Hitbox):
+	EventBus.round_end.emit(by.owner_player_controller)
+
+## Defender side: we parried the other player's attack.
+func _on_parried_attack(attacker_hitbox : Hitbox):
+	# One box caught it: close the others quietly so they don't report a miss.
+	for _parry_box in parry_hurtboxes:
+		_parry_box.close_window()
+	print(name, " parried ", attacker_hitbox.owner_player_controller.name)
+
+## Attacker side: our attack was parried, so we're staggered for a moment.
+func _on_attack_parried(by : ParryHurtbox):
+	animation_tree.set("parameters/Attack One Shot/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+	stun(parry_stun_time)
+
+## Our parry caught nothing: we're open for a moment so the other player can punish.
+func _on_parry_missed():
+	# Every box reports its own miss at the same moment; only stun once.
+	if(is_stunned): return
+	stun(parry_whiff_recovery)
+
+## Stops moving, attacking and parrying for `seconds`.
+func stun(seconds : float):
+	is_stunned = true
+	is_dashing = false
+	_stun_timer = get_tree().create_timer(seconds, false, true)
+	_stun_timer.timeout.connect(_on_stun_timeout.bind(_stun_timer))
+
+func _on_stun_timeout(timer : SceneTreeTimer):
+	if(timer == _stun_timer): is_stunned = false
 
 func _on_crouch_input():
 	curr_anim = AnimStates.CROUCH
