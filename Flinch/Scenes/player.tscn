@@ -4,11 +4,15 @@
 [ext_resource type="Script" uid="uid://dyd0r47l4kes5" path="res://Scripts/Player Controller/player_input.gd" id="2_6t5aa"]
 [ext_resource type="PackedScene" uid="uid://djdo6s5jvlld2" path="res://Scenes/samurai.tscn" id="3_samurai"]
 [ext_resource type="Script" uid="uid://qylb2o3ronr6" path="res://Scripts/Attacks/hurtbox_component.gd" id="4_vgqql"]
+[ext_resource type="Script" uid="uid://bys0rn73w0tna" path="res://Scripts/Attacks/parry_hurtbox_component.gd" id="5_parry"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_v0iea"]
 
-[node name="Player" type="CharacterBody3D" unique_id=1469937682 groups=["Players"]]
+[node name="Player" type="CharacterBody3D" unique_id=1469937682 groups=["Players"] node_paths=PackedStringArray("hurtbox", "parry_hurtbox", "hitbox")]
 script = ExtResource("1_cvnsp")
+hurtbox = NodePath("Hurtbox")
+parry_hurtbox = NodePath("ParryHurtbox")
+hitbox = NodePath("Visual/Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2/Hitbox")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=795838542]
 shape = SubResource("CylinderShape3D_v0iea")
@@ -53,11 +57,21 @@ active = true
 [node name="Input" type="Node" parent="." unique_id=960810105]
 script = ExtResource("2_6t5aa")
 
-[node name="Hurtbox" type="Area3D" parent="." unique_id=608895811]
+[node name="Hurtbox" type="Area3D" parent="." unique_id=608895811 node_paths=PackedStringArray("owner_player_controller")]
 script = ExtResource("4_vgqql")
+owner_player_controller = NodePath("..")
 metadata/_custom_type_script = "uid://qylb2o3ronr6"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1152716713]
+shape = SubResource("CylinderShape3D_v0iea")
+
+[node name="ParryHurtbox" type="Area3D" parent="." unique_id=1287713363 node_paths=PackedStringArray("owner_player_controller")]
+monitorable = false
+script = ExtResource("5_parry")
+owner_player_controller = NodePath("..")
+metadata/_custom_type_script = "uid://bys0rn73w0tna"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ParryHurtbox" unique_id=487132073]
 shape = SubResource("CylinderShape3D_v0iea")
 
 [editable path="Visual"]
