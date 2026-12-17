@@ -162,6 +162,15 @@ func is_parry_window_open() -> bool:
 
 ## Defender side: an attack hit our body, so the attacker wins the round.
 func _on_hurt(by : Hitbox):
+	if(curr_anim == AnimStates.CROUCH):
+		#Play crouching hurt one shot
+		animation_tree.set("parameters/Crouching Hurt One Shot/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+		pass
+	else:
+		#Play standing hurt one shot
+		animation_tree.set("parameters/Standing Hurt One Shot/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+		pass
+	
 	EventBus.round_end.emit(by.owner_player_controller)
 
 ## Defender side: we parried the other player's attack.
@@ -203,7 +212,7 @@ func _on_crouch_input():
 			curr_cancel_stamina -=1
 			is_dashing = false
 			velocity.x = 0
-	print(curr_cancel_stamina)
+		print(curr_cancel_stamina)
 	
 	if(!can_move): return
 	
