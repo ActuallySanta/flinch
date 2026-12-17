@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cqqrk7w02h06i" path="res://Scripts/UI/scene_change_button.gd" id="1_scb"]
 
-[node name="StageSelect" type="Control"]
+[node name="StageSelect" type="Control" unique_id=796475578]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,7 +10,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=837706483]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.08, 0.08, 0.1, 1)
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=1519218737]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,24 +27,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Menu" type="VBoxContainer" parent="Center"]
+[node name="Menu" type="VBoxContainer" parent="Center" unique_id=661287418]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="Center/Menu"]
+[node name="Title" type="Label" parent="Center/Menu" unique_id=1441818900]
 layout_mode = 2
 theme_override_font_sizes/font_size = 56
 text = "Stage Select"
 horizontal_alignment = 1
 
-[node name="PlaceholderNote" type="Label" parent="Center/Menu"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.75, 0.3, 1)
-theme_override_font_sizes/font_size = 18
-text = "Placeholder: only one stage so far"
-horizontal_alignment = 1
-
-[node name="BasicStageButton" type="Button" parent="Center/Menu"]
+[node name="BasicStageButton" type="Button" parent="Center/Menu" unique_id=1780171912]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
 text = "Basic Stage"
@@ -52,10 +45,9 @@ script = ExtResource("1_scb")
 target_scene = "uid://baqxqv84beetg"
 grab_focus_on_ready = true
 
-[node name="BackButton" type="Button" parent="Center/Menu"]
+[node name="BackButton" type="Button" parent="Center/Menu" unique_id=2090021181]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
 text = "Back"
 script = ExtResource("1_scb")
 target_scene = "uid://b0gwj1qczxmi6"
-
