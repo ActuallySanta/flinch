@@ -49,7 +49,7 @@ custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
 text = "Basic Stage"
 script = ExtResource("1_scb")
-target_scene = "uid://ciunjcverhu40"
+target_scene = "uid://baqxqv84beetg"
 grab_focus_on_ready = true
 
 [node name="BackButton" type="Button" parent="Center/Menu"]

@@ -18,7 +18,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 EventBus="*uid://d0p1bt8mijofd"
-RoundManager="*uid://cxuea8a6mh0ih"
 
 [display]
 

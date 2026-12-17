@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://baqxqv84beetg"]
+
+[ext_resource type="Script" uid="uid://28l0u8i88bs0" path="res://Scripts/main_game_scene.gd" id="1_36rfc"]
+[ext_resource type="PackedScene" uid="uid://bkhl3dj5p63ji" path="res://Scenes/basic_stage.tscn" id="2_i2hf2"]
+[ext_resource type="PackedScene" uid="uid://cavlpvw6h6spm" path="res://Scenes/player.tscn" id="3_38ig2"]
+[ext_resource type="Script" uid="uid://clmmdgy0mpj2u" path="res://Scripts/UI/return_to_scene_on_cancel.gd" id="4_menu"]
+
+[node name="GamePlay" type="Node3D" unique_id=2137255040 node_paths=PackedStringArray("stage", "player_one", "player_two")]
+script = ExtResource("1_36rfc")
+stage = NodePath("Basic Stage")
+player_one = NodePath("Player")
+player_two = NodePath("Player2")
+
+[node name="Basic Stage" parent="." unique_id=2129588413 instance=ExtResource("2_i2hf2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Player" parent="." unique_id=1469937682 instance=ExtResource("3_38ig2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1, 0)
+
+[node name="Player2" parent="." unique_id=1227159328 instance=ExtResource("3_38ig2")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 5, 1, 0)
+curr_player = 1
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1424918645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 7)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=462260705]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 13, 24, 13)
+
+[node name="ReturnToMenu" type="Node" parent="." unique_id=79070316]
+script = ExtResource("4_menu")
+target_scene = "uid://celzdi2j5emp6"

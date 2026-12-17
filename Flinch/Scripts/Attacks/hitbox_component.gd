@@ -10,5 +10,5 @@ func _on_area_entered(area: Area3D) -> void:
 	if(area is Hurtbox and area != owner_hurtbox):
 		print("HIT!")
 		Hit.emit(area)
-		RoundManager.end_round(owner_player_controller)
+		EventBus.round_end.emit(owner_player_controller)
 		
