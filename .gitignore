@@ -1,2 +1,5 @@
 # Obsidian app config: local layout, bundled plugins, and the MCP plugin access token
 Obsidian Vault/**/.obsidian/
+
+# Local web export output (Flinch/export_presets.cfg)
+/build/
