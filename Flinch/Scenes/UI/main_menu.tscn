@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://celzdi2j5emp6"]
+
+[ext_resource type="Script" uid="uid://cqqrk7w02h06i" path="res://Scripts/UI/scene_change_button.gd" id="1_scb"]
+[ext_resource type="Script" uid="uid://cg5j0rqp0bwpf" path="res://Scripts/UI/quit_button.gd" id="2_quit"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.08, 0.1, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Menu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "FLINCH"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Center/Menu"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Play"
+script = ExtResource("1_scb")
+target_scene = "uid://b0gwj1qczxmi6"
+grab_focus_on_ready = true
+
+[node name="SettingsButton" type="Button" parent="Center/Menu"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Settings"
+script = ExtResource("1_scb")
+target_scene = "uid://cepys34djpg3l"
+
+[node name="QuitButton" type="Button" parent="Center/Menu"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Quit"
+script = ExtResource("2_quit")
+

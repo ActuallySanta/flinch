@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://cepys34djpg3l"]
+
+[ext_resource type="Script" uid="uid://cqqrk7w02h06i" path="res://Scripts/UI/scene_change_button.gd" id="1_scb"]
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.08, 0.1, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Menu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="PlaceholderNote" type="Label" parent="Center/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+text = "Placeholder: these settings do nothing yet"
+horizontal_alignment = 1
+
+[node name="Options" type="GridContainer" parent="Center/Menu"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+columns = 2
+
+[node name="MasterVolumeLabel" type="Label" parent="Center/Menu/Options"]
+layout_mode = 2
+text = "Master Volume"
+
+[node name="MasterVolumeSlider" type="HSlider" parent="Center/Menu/Options"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+value = 80.0
+
+[node name="MusicVolumeLabel" type="Label" parent="Center/Menu/Options"]
+layout_mode = 2
+text = "Music Volume"
+
+[node name="MusicVolumeSlider" type="HSlider" parent="Center/Menu/Options"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+value = 80.0
+
+[node name="SfxVolumeLabel" type="Label" parent="Center/Menu/Options"]
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="SfxVolumeSlider" type="HSlider" parent="Center/Menu/Options"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+value = 80.0
+
+[node name="FullscreenLabel" type="Label" parent="Center/Menu/Options"]
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="FullscreenCheckBox" type="CheckBox" parent="Center/Menu/Options"]
+layout_mode = 2
+
+[node name="VSyncLabel" type="Label" parent="Center/Menu/Options"]
+layout_mode = 2
+text = "VSync"
+
+[node name="VSyncCheckBox" type="CheckBox" parent="Center/Menu/Options"]
+layout_mode = 2
+
+[node name="ControlsLabel" type="Label" parent="Center/Menu/Options"]
+layout_mode = 2
+text = "Controls"
+
+[node name="ControlsButton" type="Button" parent="Center/Menu/Options"]
+layout_mode = 2
+disabled = true
+text = "Rebind (coming soon)"
+
+[node name="BackButton" type="Button" parent="Center/Menu"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Back"
+script = ExtResource("1_scb")
+target_scene = "uid://celzdi2j5emp6"
+grab_focus_on_ready = true
+

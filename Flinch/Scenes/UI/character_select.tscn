@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://b0gwj1qczxmi6"]
+
+[ext_resource type="Script" uid="uid://cqqrk7w02h06i" path="res://Scripts/UI/scene_change_button.gd" id="1_scb"]
+
+[node name="CharacterSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.08, 0.1, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Menu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Character Select"
+horizontal_alignment = 1
+
+[node name="PlaceholderNote" type="Label" parent="Center/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+text = "Placeholder: both players use the Samurai for now"
+horizontal_alignment = 1
+
+[node name="Slots" type="HBoxContainer" parent="Center/Menu"]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Player1Slot" type="PanelContainer" parent="Center/Menu/Slots"]
+custom_minimum_size = Vector2(220, 220)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Menu/Slots/Player1Slot"]
+layout_mode = 2
+alignment = 1
+
+[node name="PlayerLabel" type="Label" parent="Center/Menu/Slots/Player1Slot/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Player 1"
+horizontal_alignment = 1
+
+[node name="FighterLabel" type="Label" parent="Center/Menu/Slots/Player1Slot/Content"]
+layout_mode = 2
+text = "Samurai"
+horizontal_alignment = 1
+
+[node name="Player2Slot" type="PanelContainer" parent="Center/Menu/Slots"]
+custom_minimum_size = Vector2(220, 220)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Menu/Slots/Player2Slot"]
+layout_mode = 2
+alignment = 1
+
+[node name="PlayerLabel" type="Label" parent="Center/Menu/Slots/Player2Slot/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Player 2"
+horizontal_alignment = 1
+
+[node name="FighterLabel" type="Label" parent="Center/Menu/Slots/Player2Slot/Content"]
+layout_mode = 2
+text = "Samurai"
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="Center/Menu"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Continue"
+script = ExtResource("1_scb")
+target_scene = "uid://co88q4lgr87dc"
+grab_focus_on_ready = true
+
+[node name="BackButton" type="Button" parent="Center/Menu"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Back"
+script = ExtResource("1_scb")
+target_scene = "uid://celzdi2j5emp6"
+

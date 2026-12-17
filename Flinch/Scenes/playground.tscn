@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bkhl3dj5p63ji" path="res://Scenes/basic_stage.tscn" id="1_6xle2"]
 [ext_resource type="PackedScene" uid="uid://cavlpvw6h6spm" path="res://Scenes/player.tscn" id="1_uof5o"]
+[ext_resource type="Script" uid="uid://clmmdgy0mpj2u" path="res://Scripts/UI/return_to_scene_on_cancel.gd" id="3_menu"]
 
 [node name="Playground" type="Node3D" unique_id=658436928]
 
@@ -20,3 +21,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 7)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1934703706]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 13, 24, 13)
+
+[node name="ReturnToMenu" type="Node" parent="."]
+script = ExtResource("3_menu")
+target_scene = "uid://celzdi2j5emp6"
