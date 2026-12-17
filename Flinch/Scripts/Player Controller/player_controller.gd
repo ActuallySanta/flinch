@@ -20,6 +20,8 @@ enum AnimStates
 }
 
 const MAX_SPEED : float = 15.00
+## The slash animation the Attack One Shot plays; when it finishes the attack ends.
+const ATTACK_ANIMATION : StringName = &"slash"
 
 @export var curr_player : Players
 @export_category("ANIMATION")
@@ -58,6 +60,9 @@ const MAX_SPEED : float = 15.00
 
 var can_move : bool = true
 var is_dashing : bool = false
+## True from the start of an attack until the hitbox emits `ended`.
+## Kept apart from can_move so an attack ending can't unlock the round countdown.
+var is_attack_locked : bool = false
 
 ## True while locked out of acting: staggered by a parry, or recovering from a missed one.
 var is_stunned : bool = false
@@ -85,6 +90,8 @@ func _ready() -> void:
 		_parry_box.parried.connect(_on_parried_attack)
 		_parry_box.missed.connect(_on_parry_missed)
 	hitbox.got_parried.connect(_on_attack_parried)
+	hitbox.ended.connect(_on_attack_ended)
+	animation_tree.animation_finished.connect(_on_animation_finished)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -113,6 +120,8 @@ func _physics_process(delta: float) -> void:
 	
 	if(is_stunned):
 		if(is_on_floor()): velocity.x = 0
+	elif(is_attack_locked):
+		if(is_on_floor() && !is_dashing): velocity.x = 0
 	elif(can_move && !is_dashing):
 		if(is_on_floor()): #Make it so that you can't move in air but you can still change dash direction
 			velocity.x = input.input_X*move_speed
@@ -144,9 +153,16 @@ func _on_attack_input():
 	# Mid-slash presses are ignored, so a slash can't be restarted to hit again.
 	if(is_attacking()): return
 	if(is_on_floor()):
-		can_move = false
 		hitbox.begin_slash()
+		is_attack_locked = true
 		animation_tree.set("parameters/Attack One Shot/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+## The hitbox says the attack is over, so the player can walk again.
+func _on_attack_ended():
+	is_attack_locked = false
+
+func _on_animation_finished(anim_name : StringName):
+	if(anim_name == ATTACK_ANIMATION): hitbox.end_attack()
 
 
 func _on_parry_input():
@@ -184,6 +200,7 @@ func _on_parried_attack(attacker_hitbox : Hitbox):
 ## Attacker side: our attack was parried, so we're staggered for a moment.
 func _on_attack_parried(by : ParryHurtbox):
 	animation_tree.set("parameters/Attack One Shot/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+	hitbox.end_attack()
 	stun(parry_stun_time)
 
 ## Our parry caught nothing: we're open for a moment so the other player can punish.
@@ -208,7 +225,7 @@ func _on_crouch_input():
 		if(is_attacking()):
 			curr_cancel_stamina -=1
 			animation_tree.set("parameters/Attack One Shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
-			hitbox.end_slash()
+			hitbox.end_attack()
 			EventBus.stamina_use.emit(self)
 		elif (is_dashing):
 			curr_cancel_stamina -=1

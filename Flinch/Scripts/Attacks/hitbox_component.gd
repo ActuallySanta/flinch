@@ -14,7 +14,8 @@ class_name Hitbox
 signal landed(target : Hurtbox)
 ## Emitted on the attacker's side when the attack is parried.
 signal got_parried(by : ParryHurtbox)
-
+## Emitted when the whole attack is over (its animation finished, or it was
+## cancelled or parried), so the owner can act again.
 signal ended
 
 var _pending : Array[Hurtbox] = []
@@ -35,11 +36,14 @@ func end_slash() -> void:
 	# turn monitoring back on, and a contact may already be queued this frame.
 	_has_connected = true
 	_pending.clear()
-	
-	ended.emit()
-	
 	# Deferred, because monitoring can't change while overlaps are processed.
 	set_deferred("monitoring", false)
+
+## Ends the whole attack: shuts the slash off and emits `ended`.
+## Call it when the slash animation finishes, or when the attack is cut short.
+func end_attack() -> void:
+	end_slash()
+	ended.emit()
 
 func _on_area_entered(area: Area3D) -> void:
 	if _has_connected: return
