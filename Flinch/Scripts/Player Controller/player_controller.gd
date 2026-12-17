@@ -115,6 +115,8 @@ func _on_attack_input():
 
 
 func _on_parry_input():
+	if(is_on_floor()):
+		animation_tree.set("parameters/Block One Shot/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	pass
 
 func _on_crouch_input():
