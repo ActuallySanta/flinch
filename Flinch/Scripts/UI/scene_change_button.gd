@@ -18,4 +18,4 @@ func _on_pressed() -> void:
 	if target_scene.is_empty():
 		push_warning("%s has no target scene set." % name)
 		return
-	get_tree().change_scene_to_file(target_scene)
+	SceneTransition.change_scene(target_scene)

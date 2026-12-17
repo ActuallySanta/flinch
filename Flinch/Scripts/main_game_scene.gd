@@ -3,6 +3,7 @@ class_name MainGameScene
 
 @export var stage : Stage
 @export var round_over_wait_timer : float = 5.0
+@export var rounds_to_win : int = 3
 @export var countdown_interval_timer : float = 1.0
 @export var player_one : PlayerController
 @export var player_two:PlayerController
@@ -43,8 +44,11 @@ func end_round(_winner : PlayerController):
 	
 	winner_text.visible = false
 	
-	#Start the next round
-	start_round(stage.stage_info)
+	if(player_one_score >= rounds_to_win || player_two_score >= rounds_to_win):
+		SceneTransition.go_to_main_menu()
+	else:
+		#Start the next round
+		start_round(stage.stage_info)
 
 func start_round(_info : StageInfo):
 	player_one.velocity = Vector3.ZERO
