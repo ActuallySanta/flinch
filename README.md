@@ -1,6 +1,6 @@
 # FLINCH
 
-A two-player, side-view 2D fighting game built around cancelling. Each Fighter has 3 Health, a walk and jump, and three Actions: Dash, Attack and Parry. Any Action can be Cancelled at any point while it runs, at the cost of Cancel Meter and a short Cancel Lag. The game is about baiting the opponent into committing, and reading when they will Cancel.
+A two-player, side-view 2D fighting game built around cancelling. Each Fighter has 6 Health, a walk and jump, and three Actions: Dash, Attack and Parry. Any Action can be Cancelled at any point while it runs, at the cost of Cancel Meter which recharges slowly over time. The game is about baiting the opponent into committing, and reading when they will Cancel.
 
 **Play it in your browser:** <https://www.santibenfer.com/flinch/>
 
