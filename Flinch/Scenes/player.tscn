@@ -25,34 +25,33 @@ shape = SubResource("CylinderShape3D_v0iea")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1, 0)
 
 [node name="metarig" parent="Visual/Model" parent_id_path=PackedInt32Array(119489896, 1564375884) index="0" unique_id=46758430]
-transform = Transform3D(99.99999, -2.6263757e-07, -1.1480251e-14, 0, -4.3711393e-06, 99.99999, -2.6263754e-07, -100.00001, -4.3711384e-06, -9.1683475e-08, -0.00044761656, 0.010948434)
+transform = Transform3D(100, -2.6263757e-07, -1.1480251e-14, 0, -4.3711393e-06, 99.99999, -2.6263757e-07, -100.00001, -4.3711384e-06, -9.1683475e-08, -0.00044761656, 0.010948434)
 
 [node name="Skeleton3D" parent="Visual/Model/metarig" index="0" unique_id=740081114]
-bones/1/rotation = Quaternion(0.14470492, 0.03762664, -0.00026980398, 0.98875916)
-bones/2/rotation = Quaternion(-0.109188646, 0.010787735, -0.0067502097, 0.99393964)
-bones/3/rotation = Quaternion(0.047806032, 0.012191872, -0.0052525727, 0.99876845)
-bones/4/rotation = Quaternion(-0.04757717, 0.002241304, 0.0050869924, 0.99885213)
-bones/5/rotation = Quaternion(0.08976844, 0.0027268638, 0.004844103, 0.9959471)
-bones/6/rotation = Quaternion(0.046512734, 0.003600419, 0.0042353026, 0.9989023)
-bones/9/rotation = Quaternion(-0.34086943, -0.5751108, -0.3971812, 0.628731)
-bones/10/rotation = Quaternion(-0.3133203, 0.32889518, -0.7796809, 0.43099424)
-bones/11/rotation = Quaternion(0.3652623, 0.115981676, 0.014792291, 0.92353284)
-bones/12/rotation = Quaternion(0.12290575, -0.22537431, -0.07920242, 0.9632381)
-bones/15/rotation = Quaternion(-0.25080612, 0.6528848, 0.36933625, 0.61190563)
-bones/16/rotation = Quaternion(-0.25434905, -0.29069147, 0.8020392, 0.45556358)
-bones/17/rotation = Quaternion(0.47932, -0.058898732, -0.09780595, 0.87018234)
-bones/18/rotation = Quaternion(0.15736811, 0.27689394, 0.018144693, 0.9477531)
-bones/33/rotation = Quaternion(0.91266227, 0.06399593, -0.05732474, 0.39958233)
-bones/34/rotation = Quaternion(0.32578573, -0.03524761, -0.02072621, 0.94455904)
-bones/35/rotation = Quaternion(-0.5448297, -0.025809715, 0.04503278, 0.83693874)
-bones/36/rotation = Quaternion(-0.012473133, 0.9602379, -0.27890006, -0.0015981755)
-bones/42/rotation = Quaternion(0.9573321, -0.075397275, 0.115153305, 0.25410697)
-bones/43/rotation = Quaternion(0.33650744, 0.059158, 0.0017004962, 0.9398192)
-bones/44/rotation = Quaternion(-0.6561377, 0.04589199, -0.08339661, 0.7486136)
-bones/45/rotation = Quaternion(0.008817644, 0.9581441, -0.28611255, 0.004675246)
+bones/1/rotation = Quaternion(0.14391501, 0.038915288, -0.0017321166, 0.9888232)
+bones/2/rotation = Quaternion(-0.10925525, 0.011154947, -0.0067791245, 0.993928)
+bones/3/rotation = Quaternion(0.047741227, 0.012491481, -0.005211907, 0.9987681)
+bones/4/rotation = Quaternion(-0.047481462, 0.0022731635, 0.0050858683, 0.99885666)
+bones/5/rotation = Quaternion(0.0898635, 0.0027584562, 0.0048397947, 0.99593854)
+bones/6/rotation = Quaternion(0.046608966, 0.0036305892, 0.0042252205, 0.99889773)
+bones/9/rotation = Quaternion(-0.33980796, -0.5755751, -0.3953212, 0.6300517)
+bones/10/rotation = Quaternion(-0.31449616, 0.3299823, -0.7787969, 0.43090528)
+bones/11/rotation = Quaternion(0.36716992, 0.116717346, 0.013067664, 0.9227094)
+bones/12/rotation = Quaternion(0.12418961, -0.22885682, -0.07513305, 0.9625782)
+bones/15/rotation = Quaternion(-0.25079268, 0.65344375, 0.3698542, 0.611001)
+bones/16/rotation = Quaternion(-0.25320438, -0.28916463, 0.8033459, 0.45487002)
+bones/17/rotation = Quaternion(0.4774384, -0.058944464, -0.098505095, 0.8711343)
+bones/18/rotation = Quaternion(0.15765853, 0.27565822, 0.02053039, 0.9480163)
+bones/33/rotation = Quaternion(0.91338044, 0.06472633, -0.05797123, 0.397726)
+bones/34/rotation = Quaternion(0.3242954, -0.03769111, -0.021954348, 0.9449498)
+bones/35/rotation = Quaternion(-0.5450416, -0.026314836, 0.04597945, 0.8367336)
+bones/36/rotation = Quaternion(-0.012145294, 0.96032125, -0.27862862, -0.0013590078)
+bones/42/rotation = Quaternion(0.9574729, -0.07546266, 0.11473444, 0.25374615)
+bones/43/rotation = Quaternion(0.3348029, 0.057578497, 0.0014240018, 0.9405263)
+bones/44/rotation = Quaternion(-0.65551835, 0.045681287, -0.082975365, 0.74921554)
+bones/45/rotation = Quaternion(0.009691757, 0.9581339, -0.28611457, 0.0049000056)
 
 [node name="Hitbox" parent="Visual/Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2" parent_id_path=PackedInt32Array(119489896, 1832438754) index="1" unique_id=1765618217 node_paths=PackedStringArray("owner_hurtbox", "owner_player_controller")]
-monitoring = false
 owner_hurtbox = NodePath("../../../../../../../Hurtbox")
 owner_player_controller = NodePath("../../../../../../..")
 
@@ -60,7 +59,6 @@ owner_player_controller = NodePath("../../../../../../..")
 shape = SubResource("CylinderShape3D_gkmf0")
 
 [node name="Parry Hurtbox Component" parent="Visual/Model/metarig/Skeleton3D/BoneAttachment3D/Samurai Katana2" parent_id_path=PackedInt32Array(119489896, 1832438754) index="2" unique_id=1464920176 node_paths=PackedStringArray("owner_player_controller")]
-parry_window = 0.2
 owner_player_controller = NodePath("../../../../../../..")
 
 [node name="AnimationTree" parent="Visual" index="2" unique_id=623748302]
@@ -85,6 +83,8 @@ metadata/_custom_type_script = "uid://bys0rn73w0tna"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ParryHurtbox" unique_id=487132073]
 shape = SubResource("CylinderShape3D_v0iea")
+
+[node name="Cancel Recharge Timer" type="Timer" parent="." unique_id=111550282]
 
 [editable path="Visual"]
 [editable path="Visual/Model"]

@@ -18,10 +18,13 @@ class_name MainGameScene
 var player_one_score : int = 0
 var player_two_score : int = 0
 
+var round_in_progress : bool = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	EventBus.round_end.connect(end_round)
 	EventBus.stamina_use.connect(update_stamina_bars)
+	EventBus.stamina_update.connect(update_stamina_bars)
 	start_round(stage.stage_info)
 	pass # Replace with function body.
 
@@ -29,6 +32,9 @@ var curr_stage : Stage
 
 func end_round(_winner : PlayerController):
 	print(str(_winner.curr_player) + " WINS!")
+	
+	round_in_progress = false;
+	
 	winner_text.text = str(PlayerController.Players.keys()[_winner.curr_player]) + " WINS!"
 	winner_text.visible = true
 	if(_winner == player_one):
@@ -79,6 +85,8 @@ func start_round(_info : StageInfo):
 	
 	player_one.can_move = true;
 	player_two.can_move = true;
+	
+	round_in_progress = true
 	pass
 
 func initialize_stamina_bars():

@@ -51,12 +51,13 @@ const ATTACK_ANIMATION : StringName = &"slash"
 
 @export_category("CANCELLING MECHANIC")
 @export var max_cancel_stamina : int = 6
-@export var cancel_stamina_refill_rate : float = 0.15
+@export var cancel_stamina_refill_rate : float = 3
 @onready var curr_cancel_stamina : int = max_cancel_stamina
 
 @onready var visual: Node3D = $Visual
 @onready var animation_tree: AnimationTree = $Visual/AnimationTree
 @onready var input: PlayerInput = $Input
+@onready var cancel_recharge_timer: Timer = $"Cancel Recharge Timer"
 
 var can_move : bool = true
 var is_dashing : bool = false
@@ -92,7 +93,8 @@ func _ready() -> void:
 	hitbox.got_parried.connect(_on_attack_parried)
 	hitbox.ended.connect(_on_attack_ended)
 	animation_tree.animation_finished.connect(_on_animation_finished)
-
+	cancel_recharge_timer.wait_time = cancel_stamina_refill_rate
+	cancel_recharge_timer.timeout.connect(refill_cancel_meter)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -227,11 +229,13 @@ func _on_crouch_input():
 			animation_tree.set("parameters/Attack One Shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 			hitbox.end_attack()
 			EventBus.stamina_use.emit(self)
+			cancel_recharge_timer.start()
 		elif (is_dashing):
 			curr_cancel_stamina -=1
 			is_dashing = false
 			velocity.x = 0
 			EventBus.stamina_use.emit(self)
+			cancel_recharge_timer.start()
 		print(curr_cancel_stamina)
 	
 	if(!can_move): return
@@ -293,3 +297,13 @@ func find_other_player() -> PlayerController:
 
 func is_attacking()-> bool:
 	return animation_tree.get("parameters/Attack One Shot/active")
+
+func refill_cancel_meter():
+	if(curr_cancel_stamina == max_cancel_stamina): return
+	
+	curr_cancel_stamina+=1
+	EventBus.stamina_update.emit(self)
+	
+	if(curr_cancel_stamina < max_cancel_stamina):
+		cancel_recharge_timer.start()
+	

@@ -8,3 +8,5 @@ signal scene_changing(from_path: String, to_path: String)
 signal scene_changed(new_scene: Node)
 
 signal stamina_use(_user:PlayerController)
+
+signal stamina_update(_user:PlayerController)
